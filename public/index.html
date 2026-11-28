@@ -728,7 +728,7 @@ function makeTxt() {
 function makeSt() {
   const all = picked().filter(Boolean), c = cur();
   const one = all.length <= 1 ? (all[0] || c) : null;
-  const how = "In SillyTavern, open the character (create or import its card first), then Manage chat files → Import chat.";
+  const how = "In SillyTavern, open the character (create or import its card first), then Manage chat files → Import chat. The imported chat has “imported” in its name.";
   if (one || !(st.pro || st.sample)) {
     const x = one || c; if (!x) return;
     offer(safe(CORE.stName(x, st.userName)) + ".jsonl", new Blob([CORE.stOf(x, st.userName)], { type: "application/jsonl" }));

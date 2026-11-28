@@ -322,10 +322,10 @@ PAGES = [
 <ol class="steps">
 <li><b>Get your export.</b> Request it in Character.AI settings (<em>Profile Settings → Account → Manage Account &amp; Data → Export Data</em>). It can take 3–4 weeks; the ZIP's password is your account email in lowercase.</li>
 <li><b>Open it in <a href="/">BotToBook</a>.</b> Every chat appears on the left, longest first, with its first line so you can tell them apart.</li>
-<li><b>Set the names.</b> Type the character's name exactly as it is (or will be) in SillyTavern, and your own name as your SillyTavern persona. SillyTavern keeps the names in the file as they are.</li>
+<li><b>Set the names.</b> Type the character's name exactly as it is (or will be) in SillyTavern, and your own name as your SillyTavern persona. SillyTavern keeps the names in the file as they are. It drops symbols such as <code>/ : "</code> from character names, so use the name as SillyTavern displays it.</li>
 <li><b>Check who said what.</b> The export doesn't record the sender, so BotToBook works it out from turn order and reply timing. Read the first few messages and press <em>Swap who said what</em> if a chat came out backwards.</li>
 <li><b>Press SillyTavern chat.</b> One chat at a time is free. With Pro, tick several chats and you get them all as separate files in one ZIP.</li>
-<li><b>Import it.</b> In SillyTavern, create or import the character first, open it, then <em>Manage chat files → Import chat</em> and pick the .jsonl file. You can select several files at once. The imported chat appears in the list with “imported” in its name.</li>
+<li><b>Import it.</b> In SillyTavern, create or import the character first, open it, then <em>Manage chat files → Import chat</em> and pick the .jsonl file. You can select several files at once. SillyTavern may still show the character's newest chat, which can be an empty one; open <em>Manage chat files</em> again and pick the chat with “imported” in its name.</li>
 </ol>
 <h2>What the file contains</h2>
 <p>A SillyTavern chat file (<code>.jsonl</code>) in the format SillyTavern itself saves: a header line, then one line per message with the speaker's name, whether it was you, the date and time from your export, and the text with Character.AI's <code>*actions*</code> and <code>**bold**</code> kept as they are.</p>
@@ -337,6 +337,7 @@ PAGES = [
 <li><b>The character itself.</b> A chat file is only the conversation. For characters you made on Character.AI, <code>character.json</code> in your export holds the greeting and definition to paste into a new SillyTavern character. As far as we know, characters made by other people aren't in it.</li>
 <li><b>Alternative replies (swipes), memory and persona settings.</b> BotToBook doesn't carry these over.</li>
 </ul>
+<p>We checked this by importing BotToBook files into SillyTavern 1.19.1 on November 28, 2026: names, sides, dates and text came through unchanged, and <code>*actions*</code> and <code>**bold**</code> displayed as in Character.AI.</p>
 <p>BotToBook opens the export in your browser and never uploads it or connects to Character.AI or SillyTavern. The file is generated on your device.</p>
 """,
   "faq": ["sillytavern", "st_character", "who_wrote", "transfer", "files"],
