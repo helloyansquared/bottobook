@@ -41,6 +41,8 @@ QA = {
   "As far as we know, Character.AI offers no way to import an export into another account or back into the app. You can move chats to SillyTavern: BotToBook turns each chat in your export into a SillyTavern chat file that you import into the matching character there. You can also keep them readable as a PDF, EPUB or text file."),
  "sillytavern": ("How do I move Character AI chats to SillyTavern?",
   "Drop your Character.AI export ZIP on BotToBook, open a chat, type the character's name and yours as SillyTavern shows them, check who said what, and press SillyTavern chat. In SillyTavern, open that character, go to Manage chat files and choose Import chat. Messages keep the dates recorded in your export. One chat at a time is free; Pro saves all selected chats in one ZIP."),
+ "st_continue": ("Can I keep chatting after importing into SillyTavern?",
+  "Yes. An imported chat works like any SillyTavern chat: when you send a message, SillyTavern sends the most recent imported messages to your model, as many as fit in its context size, with the character's lines and yours on the right sides. You can swipe on the last imported reply for an alternative, and the original stays as the first option. Set your SillyTavern persona name to the name you used in BotToBook. We checked this in SillyTavern 1.19.1 on November 28, 2026."),
  "st_character": ("Does the SillyTavern chat file include the character?",
   "No. A SillyTavern chat file holds only the conversation, and it has to be imported into a character that already exists in SillyTavern. Create the character there or import its card first. If it is a character you made on Character.AI, its greeting and definition are in character.json in your export, ready to copy."),
  "free": ("Is BotToBook free?",
@@ -332,15 +334,18 @@ PAGES = [
 <pre><code>{"chat_metadata":{},"user_name":"unused","character_name":"unused"}
 {"name":"Wren","is_user":false,"is_system":false,"send_date":"2026-10-03T19:02:11.204Z","mes":"*The lamp room hums.* You made it.","extra":{}}
 {"name":"Sam","is_user":true,"is_system":false,"send_date":"2026-10-03T19:03:40.551Z","mes":"I almost did.","extra":{}}</code></pre>
+<h2>Carrying on the conversation</h2>
+<p>Once imported, the chat works like any other SillyTavern chat. When you send a new message, SillyTavern sends the most recent imported messages to your model as the conversation so far, as many as fit in your model's context size, with the character's lines and yours on the right sides, so you can carry on from where it stopped. In a long chat the oldest messages stay in the file but aren't sent. Replies come from your own model and character card, so the character may sound different from Character.AI. You can also swipe on the last imported reply to ask for an alternative; the original stays as the first option. New messages use your current SillyTavern persona name, so set it to the name you used in BotToBook.</p>
 <h2>What doesn't come across</h2>
 <ul>
 <li><b>The character itself.</b> A chat file is only the conversation. For characters you made on Character.AI, <code>character.json</code> in your export holds the greeting and definition to paste into a new SillyTavern character. As far as we know, characters made by other people aren't in it.</li>
 <li><b>Alternative replies (swipes), memory and persona settings.</b> BotToBook doesn't carry these over.</li>
+<li><b>Group chats.</b> BotToBook treats every chat as you and one character. You can import the file into a SillyTavern group and the names and text come through, but the messages show a default avatar and BotToBook can't tell several characters apart.</li>
 </ul>
-<p>We checked this by importing BotToBook files into SillyTavern 1.19.1 on November 28, 2026: names, sides, dates and text came through unchanged, and <code>*actions*</code> and <code>**bold**</code> displayed as in Character.AI.</p>
+<p>We checked this by importing BotToBook files into SillyTavern 1.19.1 on November 28, 2026: names, sides, dates and text came through unchanged, <code>*actions*</code> and <code>**bold**</code> displayed as in Character.AI, and sending a new message passed the imported messages to a test model server in order (a short chat; long chats are cut to fit the context size).</p>
 <p>BotToBook opens the export in your browser and never uploads it or connects to Character.AI or SillyTavern. The file is generated on your device.</p>
 """,
-  "faq": ["sillytavern", "st_character", "who_wrote", "transfer", "files"],
+  "faq": ["sillytavern", "st_continue", "st_character", "who_wrote", "transfer", "files"],
   "links": ["how-to-open-character-ai-export", "character-ai-message-json", "is-character-ai-shutting-down"],
  },
 ]

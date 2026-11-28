@@ -58,6 +58,9 @@ As far as we know, Character.AI offers no way to import an export into another a
 ### How do I move Character AI chats to SillyTavern?
 Drop your Character.AI export ZIP on BotToBook, open a chat, type the character's name and yours as SillyTavern shows them, check who said what, and press SillyTavern chat. In SillyTavern, open that character, go to Manage chat files and choose Import chat. Messages keep the dates recorded in your export. One chat at a time is free; Pro saves all selected chats in one ZIP.
 
+### Can I keep chatting after importing into SillyTavern?
+Yes. An imported chat works like any SillyTavern chat: when you send a message, SillyTavern sends the most recent imported messages to your model, as many as fit in its context size, with the character's lines and yours on the right sides. You can swipe on the last imported reply for an alternative, and the original stays as the first option. Set your SillyTavern persona name to the name you used in BotToBook. We checked this in SillyTavern 1.19.1 on November 28, 2026.
+
 ### Does the SillyTavern chat file include the character?
 No. A SillyTavern chat file holds only the conversation, and it has to be imported into a character that already exists in SillyTavern. Create the character there or import its card first. If it is a character you made on Character.AI, its greeting and definition are in character.json in your export, ready to copy.
 
