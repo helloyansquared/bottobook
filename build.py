@@ -16,7 +16,7 @@ pub = root / 'public'
 esc = lambda s: H.escape(s, quote=True)
 tx = lambda s: H.escape(s, quote=False)
 U = lambda slug='': site + (slug + '/' if slug else '')
-upd_human = __import__('datetime').date.fromisoformat(C.LAST_UPDATED).strftime('%B %-d, %Y')
+_d = __import__('datetime').date.fromisoformat(C.LAST_UPDATED); upd_human = f"{_d:%B} {_d.day}, {_d:%Y}"  # no %-d: it fails on Windows
 
 FONT_FACES = ''.join(f'@font-face{{font-family:"{fam}";src:url(/fonts/{f}.woff2) format("woff2");font-weight:{w};font-display:swap}}\n'
   for fam, f, w in [("Fraunces","fraunces-latin-600-normal",600),("Fraunces","fraunces-latin-700-normal",700),
