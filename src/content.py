@@ -2,7 +2,7 @@
 # from the same strings, so they can't drift), the export facts table, and the guide pages.
 # Plain text in Q&A answers (no HTML) so the JSON-LD and the page say exactly the same thing.
 
-LAST_UPDATED = "2026-11-28"      # visible "Last updated" + dateModified
+LAST_UPDATED = "2026-11-29"      # visible "Last updated" + dateModified
 PUBLISHED = "2026-11-25"
 EMAIL = "hello@yansquared.com"
 GITHUB = "https://github.com/helloyansquared/bottobook"
@@ -44,9 +44,11 @@ QA = {
  "st_continue": ("Can I keep chatting after importing into SillyTavern?",
   "Yes. An imported chat works like any SillyTavern chat: when you send a message, SillyTavern sends the most recent imported messages to your model, as many as fit in its context size, with the character's lines and yours on the right sides. You can swipe on the last imported reply for an alternative, and the original stays as the first option. Set your SillyTavern persona name to the name you used in BotToBook. We checked this in SillyTavern 1.19.1 on November 28, 2026."),
  "st_character": ("Does the SillyTavern chat file include the character?",
-  "No. A SillyTavern chat file holds only the conversation, and it has to be imported into a character that already exists in SillyTavern. Create the character there or import its card first. If it is a character you made on Character.AI, its greeting and definition are in character.json in your export, ready to copy."),
+  "No. A SillyTavern chat file holds only the conversation, and it has to be imported into a character that already exists in SillyTavern. Create the character there or import its card first. If it is a character you made on Character.AI, BotToBook can save it as a SillyTavern character card from character.json in your export."),
+ "export_chars": ("Can I export my Character.AI characters?",
+  "Only the characters you created yourself, because those are the only ones in Character.AI's official data export, in character.json. BotToBook turns each of them into a SillyTavern character card (Character Card V2), saved as a .png and a .json, with the character's name, greeting, description and definition. In SillyTavern, choose Import Character and pick the file. One character at a time is free; Pro saves all of them in one ZIP. Characters made by other people are not in the export, so BotToBook can't make cards for them."),
  "free": ("Is BotToBook free?",
-  "Opening your Character.AI export, reading every chat, setting names and saving any chat as a text file or a SillyTavern chat file are free, and you can preview a short book from your own chats. Full PDF, EPUB and HTML books cost $4.99 once, with no subscription, on up to three devices. A sample export is loaded so you can try every button first."),
+  "Opening your Character.AI export, reading every chat, setting names, saving any chat as a text file or a SillyTavern chat file, and saving a character you created as a SillyTavern character card are free, and you can preview a short book from your own chats. Full PDF, EPUB and HTML books cost $4.99 once, with no subscription, on up to three devices. A sample export is loaded so you can try every button first."),
  "shutdown": ("Is Character.AI shutting down?",
   "Not yet. Character.AI filed for Chapter 11 on October 12, 2026 and is being sold under court supervision, and the app still works. Smirks and Pangs Acquisition LLC is the lead bidder at $10 million for the app, user accounts and chats; an auction is scheduled for December 1 and a sale hearing for December 3 and 4. Character.AI has said the platform could be wound down if no suitable buyer is found. Request your export now either way."),
  "who_buying": ("Who is buying Character.AI?",
@@ -60,9 +62,9 @@ QA = {
  "bankrupt": ("Did Character.AI go bankrupt?",
   "Character Technologies, the company behind Character.AI, filed for Chapter 11 bankruptcy in Delaware on October 12, 2026. It is using the case to sell the company under court supervision rather than to close it straight away, and the app keeps running during the sale. A sale hearing is scheduled for December 3 and 4, 2026."),
  "files": ("What files does BotToBook open?",
-  "The official Character.AI export (the ZIP, or message.json, character.json and user.json from inside it), CAI Tools exports (JSON and Tavern JSONL), SillyTavern .jsonl chats, and most JSON files that hold a list of messages. When a file does record who spoke, BotToBook uses that instead of guessing. It saves chats as PDF, EPUB, HTML, text or SillyTavern chat files."),
+  "The official Character.AI export (the ZIP, or message.json, character.json and user.json from inside it), CAI Tools exports (JSON and Tavern JSONL), SillyTavern .jsonl chats, and most JSON files that hold a list of messages. When a file does record who spoke, BotToBook uses that instead of guessing. It saves chats as PDF, EPUB, HTML, text or SillyTavern chat files, and characters you created as SillyTavern character cards."),
  "pro": ("What do I get with BotToBook Pro?",
-  "One payment of $4.99 unlocks full PDF, EPUB and HTML books for every chat you open, and saves all your selected chats as SillyTavern files in one ZIP, as many times as you like, on up to three devices, with no subscription. Your license key appears when you return from checkout and is emailed to you, so you can enter it again any time. Questions or refunds: hello@yansquared.com."),
+  "One payment of $4.99 unlocks full PDF, EPUB and HTML books for every chat you open, saves all your selected chats as SillyTavern files in one ZIP, and saves all the characters you created as SillyTavern character cards in one ZIP, as many times as you like, on up to three devices, with no subscription. Your license key appears when you return from checkout and is emailed to you, so you can enter it again any time. Questions or refunds: hello@yansquared.com."),
  "pw_capitals": ("Why doesn't my email work as the Character AI ZIP password?",
   "It is almost always capital letters: phones often capitalize the first letter, so type the address in lowercase. Also check for a trailing space, and make sure it is the email your Character.AI account uses, which can differ from the one you check most. BotToBook trims spaces and retries in lowercase for you."),
  "pw_unzip": ("Why won't my computer open the Character AI ZIP even with the right password?",
@@ -85,7 +87,7 @@ QA = {
   "Each entry in message.json has a chat_id that groups it into a conversation, a candidate_id for the reply, raw_content with the message text, and create_time, a timestamp with microsecond precision. There is no field for who wrote the message and no character name, so those have to be inferred or typed in."),
 }
 
-HOME_FAQ = ["password", "can_export", "open", "how_long", "pdf", "kindle", "sillytavern", "who_wrote", "safe", "free", "forwho", "shutdown", "files", "pro"]
+HOME_FAQ = ["password", "can_export", "open", "how_long", "pdf", "kindle", "sillytavern", "export_chars", "who_wrote", "safe", "free", "forwho", "shutdown", "files", "pro"]
 
 # ── Facts table (home + message.json page) ────────────────────────────────────
 FACTS_ROWS = [
@@ -316,7 +318,7 @@ PAGES = [
   "slug": "character-ai-to-sillytavern",
   "crumb": "Character.AI chats to SillyTavern",
   "title": "Move Character.AI Chats to SillyTavern From Your Export",
-  "description": "Turn the chats in your official Character.AI export into SillyTavern chat files, with the dates from your export and speakers you can check, then import them.",
+  "description": "Turn the chats in your official Character.AI export into SillyTavern chat files, and the characters you created into character cards, then import them.",
   "h1": "How to move your Character.AI chats to SillyTavern",
   "answer": "Drop your official Character.AI export ZIP on BotToBook, open a chat, type the character's name and yours as SillyTavern shows them, check who said what, and press SillyTavern chat. You get a .jsonl chat file. In SillyTavern, open that character, choose Manage chat files, then Import chat. Messages keep the dates and times recorded in your export.",
   "body": """
@@ -327,7 +329,7 @@ PAGES = [
 <li><b>Set the names.</b> Type the character's name exactly as it is (or will be) in SillyTavern, and your own name as your SillyTavern persona. SillyTavern keeps the names in the file as they are. It drops symbols such as <code>/ : "</code> from character names, so use the name as SillyTavern displays it.</li>
 <li><b>Check who said what.</b> The export doesn't record the sender, so BotToBook works it out from turn order and reply timing. Read the first few messages and press <em>Swap who said what</em> if a chat came out backwards.</li>
 <li><b>Press SillyTavern chat.</b> One chat at a time is free. With Pro, tick several chats and you get them all as separate files in one ZIP.</li>
-<li><b>Import it.</b> In SillyTavern, create or import the character first, open it, then <em>Manage chat files → Import chat</em> and pick the .jsonl file. You can select several files at once. SillyTavern may still show the character's newest chat, which can be an empty one; open <em>Manage chat files</em> again and pick the chat with “imported” in its name.</li>
+<li><b>Import it.</b> In SillyTavern, create or import the character first (for a character you made on Character.AI, see the character cards below), open it, then <em>Manage chat files → Import chat</em> and pick the .jsonl file. You can select several files at once. SillyTavern may still show the character's newest chat, which can be an empty one; open <em>Manage chat files</em> again and pick the chat with “imported” in its name.</li>
 </ol>
 <h2>What the file contains</h2>
 <p>A SillyTavern chat file (<code>.jsonl</code>) in the format SillyTavern itself saves: a header line, then one line per message with the speaker's name, whether it was you, the date and time from your export, and the text with Character.AI's <code>*actions*</code> and <code>**bold**</code> kept as they are.</p>
@@ -336,16 +338,28 @@ PAGES = [
 {"name":"Sam","is_user":true,"is_system":false,"send_date":"2026-10-03T19:03:40.551Z","mes":"I almost did.","extra":{}}</code></pre>
 <h2>Carrying on the conversation</h2>
 <p>Once imported, the chat works like any other SillyTavern chat. When you send a new message, SillyTavern sends the most recent imported messages to your model as the conversation so far, as many as fit in your model's context size, with the character's lines and yours on the right sides, so you can carry on from where it stopped. In a long chat the oldest messages stay in the file but aren't sent. Replies come from your own model and character card, so the character may sound different from Character.AI. You can also swipe on the last imported reply to ask for an alternative; the original stays as the first option. New messages use your current SillyTavern persona name, so set it to the name you used in BotToBook.</p>
+<h2>Character cards for the characters you created</h2>
+<p>Your export also lists the characters you made yourself, in <code>character.json</code>. When BotToBook finds any, a list of them appears above the buttons. Pick a character and press <em>SillyTavern character card</em>: you get the same card twice, as a <code>.png</code> and as a <code>.json</code>, in the Character Card V2 format. In SillyTavern, choose <em>Import Character</em> and pick either file. One character at a time is free; with Pro, choose <em>All characters in one ZIP</em> to get every card at once.</p>
+<table class="facts"><caption>What BotToBook puts in the card</caption>
+<thead><tr><th scope="col">Card field</th><th scope="col">Filled from your export</th></tr></thead>
+<tbody>
+<tr><th scope="row">Name</th><td>The character's name</td></tr>
+<tr><th scope="row">First message</th><td>Its greeting</td></tr>
+<tr><th scope="row">Description</th><td>Its description, then its long definition, with <code>{{char}}</code> and <code>{{user}}</code> left as they are</td></tr>
+<tr><th scope="row">Creator's notes</th><td>Its tagline, if the export has one, and a line saying the card came from a Character.AI export</td></tr>
+<tr><th scope="row">Tags</th><td>Character.AI</td></tr>
+</tbody></table>
+<p>Anything the export doesn't have stays empty. BotToBook doesn't carry avatars over, so the PNG card has a plain placeholder picture with the character's name. Import the card first, then import that character's chats into it.</p>
 <h2>What doesn't come across</h2>
 <ul>
-<li><b>The character itself.</b> A chat file is only the conversation. For characters you made on Character.AI, <code>character.json</code> in your export holds the greeting and definition to paste into a new SillyTavern character. As far as we know, characters made by other people aren't in it.</li>
+<li><b>Characters made by other people.</b> A chat file is only the conversation, and as far as we know the export lists only the characters you created. For anyone else's character, create it in SillyTavern yourself or import a card for it first.</li>
 <li><b>Alternative replies (swipes), memory and persona settings.</b> BotToBook doesn't carry these over.</li>
 <li><b>Group chats.</b> BotToBook treats every chat as you and one character. You can import the file into a SillyTavern group and the names and text come through, but the messages show a default avatar and BotToBook can't tell several characters apart.</li>
 </ul>
-<p>We checked this by importing BotToBook files into SillyTavern 1.19.1 on November 28, 2026: names, sides, dates and text came through unchanged, <code>*actions*</code> and <code>**bold**</code> displayed as in Character.AI, and sending a new message passed the imported messages to a test model server in order (a short chat; long chats are cut to fit the context size).</p>
+<p>We checked the chat files by importing them into SillyTavern 1.19.1 on November 28, 2026: names, sides, dates and text came through unchanged, <code>*actions*</code> and <code>**bold**</code> displayed as in Character.AI, and sending a new message passed the imported messages to a test model server in order (a short chat; long chats are cut to fit the context size).</p>
 <p>BotToBook opens the export in your browser and never uploads it or connects to Character.AI or SillyTavern. The file is generated on your device.</p>
 """,
-  "faq": ["sillytavern", "st_continue", "st_character", "who_wrote", "transfer", "files"],
+  "faq": ["sillytavern", "st_continue", "st_character", "export_chars", "who_wrote", "transfer", "files"],
   "links": ["how-to-open-character-ai-export", "character-ai-message-json", "is-character-ai-shutting-down"],
  },
 ]
