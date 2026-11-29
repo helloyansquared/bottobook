@@ -357,6 +357,7 @@ PAGES = [
 <li><b>Group chats.</b> BotToBook treats every chat as you and one character. You can import the file into a SillyTavern group and the names and text come through, but the messages show a default avatar and BotToBook can't tell several characters apart.</li>
 </ul>
 <p>We checked the chat files by importing them into SillyTavern 1.19.1 on November 28, 2026: names, sides, dates and text came through unchanged, <code>*actions*</code> and <code>**bold**</code> displayed as in Character.AI, and sending a new message passed the imported messages to a test model server in order (a short chat; long chats are cut to fit the context size).</p>
+<p>We checked the character cards the same way on November 29, 2026: the sample characters' .png and .json cards imported into SillyTavern 1.19.1 through Import Character, with the name, greeting, description, creator's notes and tag in place and the greeting shown as the first message.</p>
 <p>BotToBook opens the export in your browser and never uploads it or connects to Character.AI or SillyTavern. The file is generated on your device.</p>
 """,
   "faq": ["sillytavern", "st_continue", "st_character", "export_chars", "who_wrote", "transfer", "files"],
