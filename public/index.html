@@ -277,7 +277,7 @@ footer{background:var(--cloth2);color:#dccfe8;font-size:14px;padding:28px 0}foot
 {"name":"Professor Bramble","title":"A botanist who lets the garden win a little","greeting":"Good morning! The tomatoes staged a rebellion overnight. *Professor Bramble holds up a vine that has escaped its stake.*","description":"A cheerful botany professor who treats every plant as a student with opinions."}]
 </script>
 <script src="vendor/zip.min.js" defer></script>
-<script src="/found.js?v=1" defer></script>
+<script src="/found.js?v=2" defer></script>
 <script>
 {
 /*CORE-START*/
@@ -633,6 +633,9 @@ const PRODUCT_ID = "pdt_0NsiGNGJQuwqIj9MbEkoP";
 const SITE = location.origin + location.pathname;
 // No product id (a self-hosted build: python3 build.py <url> without pdt_…) = everything unlocked, no key needed.
 const SELF_HOSTED = !PRODUCT_ID.startsWith("pdt_");
+// Funnel steps (anonymous, once per tab each; the sample export is not counted): start = a real export opened,
+// wall = a Pro limit reached (book / st / cards), save = a file made (its type), buy = checkout opened, paid = Pro unlocked.
+const step = (n, d) => { if (window.Found && Found.step) Found.step(n, d); };
 const BUY_URL = !SELF_HOSTED ? `https://checkout.dodopayments.com/buy/${PRODUCT_ID}?quantity=1&redirect_url=${encodeURIComponent(SITE + "?unlock=1")}` : "";
 const LKEY = "bottobook.licence";
 const st = { chats: [], characters: [], cards: [], userName: "", sel: 0, sample: true, pro: false, pending: null };
@@ -735,12 +738,14 @@ async function openFiles(files, password) {
   $("loadMsg").textContent = parsed.chats.length ? `Opened ${parsed.chats.length} chat${parsed.chats.length > 1 ? "s" : ""} · ${n.toLocaleString("en")} messages${made ? " · " + made : ""}.`
     : `No chats in that file, but it has ${made}: use “SillyTavern character card” on the right.`;
   $("loadMsg").classList.add("ok");
+  step("start", parsed.cards.length && !parsed.chats.length ? "cards" : "chats");
   load(parsed, false);
 }
 
 // ── Output ────────────────────────────────────────────────────────────
 const safe = s => (s || "book").replace(/[\\/:*?"<>|\u0000-\u001f]+/g, " ").replace(/\s+/g, " ").trim().slice(0, 100) || "book";
 function offer(name, blob) {
+  if (!st.sample) step("save", (/\.([a-z]+)$/i.exec(name) || [, "file"])[1].toLowerCase());
   const url = URL.createObjectURL(blob);
   const r = document.createElement("div"); r.className = "r";
   const s = document.createElement("span"); s.textContent = name; const sm = document.createElement("small"); sm.textContent = blob.size > 1048576 ? (blob.size / 1048576).toFixed(1) + " MB" : Math.max(1, Math.round(blob.size / 1024)) + " KB"; s.appendChild(sm);
@@ -766,6 +771,7 @@ function book() {
 }
 function previewNote(b, what) {
   if (!b.preview) return false;
+  if (!st.sample) step("wall", "book");
   $("msg").textContent = `Here's a free preview ${what} — the first ${Math.min(PREVIEW_N, b.chats[0].messages.length)} messages of “${CORE.chapterTitle(b.chats[0], st.userName)}”. Unlock Pro ($4.99 once) for the full book: ${b.preview.chats} chat${b.preview.chats > 1 ? "s" : ""}, ${b.preview.total.toLocaleString("en")} messages.`;
   return true;
 }
@@ -821,6 +827,7 @@ function makeSt() {
   if (one || !(st.pro || st.sample)) {
     const x = one || c; if (!x) return;
     offer(safe(CORE.stName(x, st.userName)) + ".jsonl", new Blob([CORE.stOf(x, st.userName)], { type: "application/jsonl" }));
+    if (!one && !st.sample) step("wall", "st");
     $("msg").textContent = (one ? "SillyTavern chat ready. " : `Saved this chat as a SillyTavern file (one at a time is free). Pro saves all ${all.length} selected chats in one ZIP. `) + how;
     return;
   }
@@ -862,7 +869,7 @@ async function makeCard() {
   const pic = " The picture is a placeholder: BotToBook doesn't carry avatars over.";
   const v = $("cardPick").value;
   if (v === "all" && n > 1) {
-    if (!(st.pro || st.sample)) { $("msg").textContent = `All ${n} character cards in one ZIP is part of Pro ($4.99 once). Free: choose one character in the list above and save its card, one at a time.`; return; }
+    if (!(st.pro || st.sample)) { step("wall", "cards"); $("msg").textContent = `All ${n} character cards in one ZIP is part of Pro ($4.99 once). Free: choose one character in the list above and save its card, one at a time.`; return; }
     $("msg").textContent = "Making the cards…";
     const used = new Set(), files = [];
     for (const card of st.cards) {
@@ -891,7 +898,7 @@ async function activate(key, where) {
   where.textContent = "Checking your key…"; where.classList.remove("ok");
   try {
     const r = await licence("activate", key);
-    if (r.ok) { store.set({ key, id: r.id, at: Date.now() }); setPro(true); where.textContent = "Pro is unlocked on this browser. Thank you!"; where.classList.add("ok"); return true; }
+    if (r.ok) { store.set({ key, id: r.id, at: Date.now() }); setPro(true); step("paid"); where.textContent = "Pro is unlocked on this browser. Thank you!"; where.classList.add("ok"); return true; }
     where.textContent = { not_found: "That key wasn't found. Check it against the email from Dodo Payments.", inactive: "That key isn't active. If you were refunded, it has been switched off.", limit: "This key is already active on 3 browsers. Email hello@yansquared.com and we'll reset it.", wrong_product: "That key is for a different product." }[r.error] || "Couldn't check the key right now. Please try again in a minute.";
   } catch (e) { where.textContent = "Couldn't reach the license check. Are you online?"; }
   return false;
@@ -932,6 +939,7 @@ $("swap").addEventListener("click", () => { const c = cur(); if (c) { c.swapped 
 ["oTime", "oDays"].forEach(id => $(id).addEventListener("change", renderPage));
 $("mkPdf").addEventListener("click", makePdf); $("mkEpub").addEventListener("click", makeEpub); $("mkHtml").addEventListener("click", makeHtml); $("mkTxt").addEventListener("click", makeTxt); $("mkSt").addEventListener("click", makeSt);
 $("mkCard").addEventListener("click", () => makeCard().catch(e => { $("msg").textContent = "Couldn't make the character card: " + (e && e.message || e); }));
+$("buy").addEventListener("click", () => step("buy"));
 $("keyGo").addEventListener("click", () => activate($("key").value, $("keyMsg")));
 $("key").addEventListener("keydown", e => { if (e.key === "Enter") $("keyGo").click(); });
 
