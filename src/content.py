@@ -38,7 +38,7 @@ QA = {
  "safe": ("Is it safe to open my Character AI export in BotToBook?",
   "BotToBook opens the ZIP and builds the book with JavaScript running in your own browser, so your chats are never uploaded to a server. The page has no ads, cookies or third-party trackers. The only thing sent anywhere is a Pro license key, when you activate one, so the payment provider can confirm it."),
  "transfer": ("Can I move Character AI chats to another account or app?",
-  "As far as we know, Character.AI offers no way to import an export into another account or back into the app. You can move chats to SillyTavern: BotToBook turns each chat in your export into a SillyTavern chat file that you import into the matching character there. You can also keep them readable as a PDF, EPUB or text file."),
+  "As far as we know, Character.AI offers no way to import an export into another account or back into the app. You can move chats to SillyTavern: BotToBook turns each chat in your export into a SillyTavern chat file that you import into the matching character there, and the characters you created become SillyTavern character cards. You can also keep them readable as a PDF, EPUB or text file."),
  "sillytavern": ("How do I move Character AI chats to SillyTavern?",
   "Drop your Character.AI export ZIP on BotToBook, open a chat, type the character's name and yours as SillyTavern shows them, check who said what, and press SillyTavern chat. In SillyTavern, open that character, go to Manage chat files and choose Import chat. Messages keep the dates recorded in your export. One chat at a time is free; Pro saves all selected chats in one ZIP."),
  "st_continue": ("Can I keep chatting after importing into SillyTavern?",
@@ -146,7 +146,7 @@ PAGES = [
 <h2>When your export arrives</h2>
 <p>The export is raw data, with every message from every chat in one list and no names. <a href="/">BotToBook</a> opens the ZIP in your browser, rebuilds each conversation and saves it as text for free, or as a PDF or EPUB book for $4.99 once. Nothing is uploaded, and it doesn't connect to Character.AI, so it keeps working whatever happens to the app.</p>
 """,
-  "faq": ["bankrupt", "who_buying", "chats_sold", "export_in_time", "delete_account", "how_long", "transfer"],
+  "faq": ["bankrupt", "who_buying", "chats_sold", "export_in_time", "delete_account", "how_long", "transfer", "export_chars"],
   "links": ["save-character-ai-chats", "how-to-open-character-ai-export", "character-ai-export-zip-password"],
  },
  {
@@ -179,7 +179,7 @@ PAGES = [
 <h2>What BotToBook does and doesn't do</h2>
 <p>BotToBook doesn't connect to Character.AI or fetch anything: it opens the export you download yourself, in your browser, without uploading it. So it can't speed up the export. Once you have the ZIP, reading every chat and saving text files is free; full PDF and EPUB books are $4.99 once.</p>
 """,
-  "faq": ["best_way", "save_now", "how_long", "export_in_time", "no_email", "deleted", "pdf_noexport", "shutdown", "transfer"],
+  "faq": ["best_way", "save_now", "how_long", "export_in_time", "no_email", "deleted", "pdf_noexport", "shutdown", "transfer", "export_chars"],
   "links": ["is-character-ai-shutting-down", "how-to-open-character-ai-export", "character-ai-chat-to-pdf", "character-ai-export-zip-password"],
  },
  {
