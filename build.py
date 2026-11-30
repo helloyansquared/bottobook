@@ -17,6 +17,25 @@ esc = lambda s: H.escape(s, quote=True)
 tx = lambda s: H.escape(s, quote=False)
 U = lambda slug='': site + (slug + '/' if slug else '')
 _d = __import__('datetime').date.fromisoformat(C.LAST_UPDATED); upd_human = f"{_d:%B} {_d.day}, {_d:%Y}"  # no %-d: it fails on Windows
+# Sitemap <lastmod> per page. Bing distrusts sitemaps whose dates all move together, and Google only uses
+# lastmod that is "consistently and verifiably accurate". A page keeps its previous date unless its <main>
+# content changed; dates shown on the page (the site-wide "Last updated") and ?v= asset versions are left out
+# of the comparison, so bumping LAST_UPDATED alone changes no lastmod.
+import datetime as _dt
+_MONTHS = "January|February|March|April|May|June|July|August|September|October|November|December"
+def _fp(h):
+    m = re.search(r"<main.*?</main>", h, re.S); t = m.group(0) if m else h
+    t = re.sub(r"<time[^>]*>.*?</time>|\d{4}-\d{2}-\d{2}|\d{1,2} (?:" + _MONTHS + r") \d{4}|(?:" + _MONTHS + r") \d{1,2}, \d{4}", "", t, flags=re.S)
+    return re.sub(r"\s+", " ", re.sub(r"\?v=[\w.-]+", "", t))
+_LM_PUB = pub
+_LM_OLD = {str(f.relative_to(_LM_PUB)).replace("\\", "/"): _fp(f.read_text(encoding="utf-8")) for f in _LM_PUB.rglob("index.html")}
+_LM_PREV = dict(re.findall(r"<loc>([^<]+)</loc><lastmod>([^<]+)</lastmod>", (_LM_PUB / "sitemap.xml").read_text(encoding="utf-8"))) if (_LM_PUB / "sitemap.xml").exists() else {}
+def lastmod(url, base, fallback):
+    rel = url[len(base):] + "index.html"
+    f = _LM_PUB / rel
+    if rel in _LM_OLD and f.exists() and _LM_OLD[rel] == _fp(f.read_text(encoding="utf-8")):
+        return _LM_PREV.get(url, fallback)
+    return _dt.date.today().isoformat()
 
 FONT_FACES = ''.join(f'@font-face{{font-family:"{fam}";src:url(/fonts/{f}.woff2) format("woff2");font-weight:{w};font-display:swap}}\n'
   for fam, f, w in [("Fraunces","fraunces-latin-600-normal",600),("Fraunces","fraunces-latin-700-normal",700),
@@ -173,7 +192,7 @@ Sitemap: {site}sitemap.xml
 """)
 urls = [U()] + [U(p['slug']) for p in C.PAGES] + [U('privacy')]
 (pub / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-    + ''.join(f'  <url><loc>{u}</loc><lastmod>{C.LAST_UPDATED}</lastmod></url>\n' for u in urls) + '</urlset>\n')
+    + ''.join(f'  <url><loc>{u}</loc><lastmod>{lastmod(u, site, C.LAST_UPDATED)}</lastmod></url>\n' for u in urls) + '</urlset>\n')
 facts_txt = '\n'.join(f'- {re.sub("<[^>]+>", "", a)}: {re.sub("<[^>]+>", "", b)}' for a, b in C.FACTS_ROWS)
 (pub / 'llms.txt').write_text(f"""# BotToBook
 
