@@ -38,7 +38,7 @@ FOOTLINKS = '<nav class="foot" aria-label="Guides">' + ''.join(f'<a href="/{p["s
 s = (root / 'src/index.html').read_text()
 s = re.sub(r'<link rel="preconnect"[^\n]*\n<link href="https://fonts.googleapis.com[^\n]*\n', '<link rel="preload" href="/fonts/fraunces-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>\n', s)
 s = s.replace('<style>\n', '<style>\n' + FONT_FACES, 1)
-head = (f'<link rel="canonical" href="{site}">\n<link rel="icon" href="/favicon.svg" type="image/svg+xml">\n'
+head = (f'<link rel="canonical" href="{site}">\n<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-96.png" sizes="96x96" type="image/png">\n'
         f'<meta property="og:url" content="{site}">\n<meta property="og:image" content="{site}og.png">\n'
         '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">\n<meta name="twitter:card" content="summary_large_image">')
 app = {"@type": "WebApplication", "@id": U() + "#app", "name": "BotToBook", "alternateName": "BotToBook Character.AI export viewer", "url": U(),
@@ -98,6 +98,7 @@ def shell(title, desc, canon, h1, crumb, body_html, ldnodes):
 <meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{canon}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-96.png" sizes="96x96" type="image/png">
 <meta property="og:type" content="article"><meta property="og:site_name" content="BotToBook"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{canon}"><meta property="og:image" content="{site}og.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/fonts/fraunces-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
