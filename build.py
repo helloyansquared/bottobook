@@ -1,16 +1,26 @@
 #!/usr/bin/env python3
 """Build the public site.
-Usage: python3 build.py https://your-domain/ [pdt_PRODUCTID]
+Usage: python3 build.py https://your-domain/ pdt_PRODUCTID
+       python3 build.py https://your-domain/ --no-product   # self-hosted build: everything unlocked
 - public/index.html from src/index.html (+ FAQ, JSON-LD, facts table from src/content.py)
 - one page per guide in src/content.py, plus /privacy/
 - robots.txt, sitemap.xml, llms.txt
-Puts the Dodo product id into public/index.html and functions/api/license.js when given."""
+Puts the Dodo product id into public/index.html and functions/api/license.js when given. A build with no
+product id unlocks Pro for everyone, so it has to say --no-product explicitly."""
 import sys, re, json, pathlib, html as H
 sys.path.insert(0, str(pathlib.Path(__file__).parent / 'src'))
 import content as C
 
-site = sys.argv[1].rstrip('/') + '/'
-product = sys.argv[2] if len(sys.argv) > 2 else None
+args = [a for a in sys.argv[1:] if a != '--no-product']
+no_product = '--no-product' in sys.argv
+if not args:
+    sys.exit("usage: python3 build.py https://your-domain/ pdt_PRODUCTID   (or --no-product for a self-hosted build)")
+site = args[0].rstrip('/') + '/'
+product = args[1] if len(args) > 1 else None
+if product and no_product:
+    sys.exit("give either a Dodo product id or --no-product, not both")
+if not product and not no_product:
+    sys.exit("missing the Dodo product id (pdt_...). A build without it unlocks Pro for everyone; pass --no-product if that is what you want.")
 root = pathlib.Path(__file__).parent
 pub = root / 'public'
 esc = lambda s: H.escape(s, quote=True)

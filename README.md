@@ -48,7 +48,7 @@ full PDF, EPUB and HTML books: no licence key, no account, no server code.
 ```
 git clone https://github.com/helloyansquared/bottobook
 cd bottobook
-python3 build.py http://localhost:8000/      # no product id = self-hosted build, everything unlocked
+python3 build.py http://localhost:8000/ --no-product   # self-hosted build: everything unlocked
 cd public && python3 -m http.server 8000
 ```
 

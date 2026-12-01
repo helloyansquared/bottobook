@@ -908,6 +908,20 @@ async function activate(key, where) {
 if (BUY_URL) $("buy").href = BUY_URL; else $("buy").removeAttribute("href");
 const saved = store.get();
 if (SELF_HOSTED || (saved && saved.key)) setPro(true);
+// A stored key is checked again on load: refunded or disabled keys stop working. A failed check (offline,
+// server error) keeps the cached unlock; only a definitive answer from the licence service locks Pro.
+if (!SELF_HOSTED && saved && saved.key) {
+  (async () => {
+    try {
+      const r = await licence("validate", saved.key, saved.id);
+      if (r.ok === false && (!r.error || ["not_found", "inactive", "wrong_product"].includes(r.error))) {
+        store.set(null); setPro(false);
+        const m = $("keyMsg");
+        if (m) { m.textContent = "Your Pro licence is no longer active (for example after a refund), so Pro is locked on this browser. The free preview and text export still work."; m.className = "bad"; }
+      }
+    } catch (e) { /* offline: keep the cached unlock */ }
+  })();
+}
 const qs = new URLSearchParams(location.search);
 if (qs.get("license_key")) {
   const key = qs.get("license_key").split(",")[0];
