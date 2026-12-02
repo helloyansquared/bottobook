@@ -8,7 +8,7 @@ EMAIL = "hello@yansquared.com"
 GITHUB = "https://github.com/helloyansquared/bottobook"
 CASE_SITE = "https://cases.stretto.com/chartech"   # court-approved claims agent: every filing, free
 # One-line notice under the home page intro. Keep it dated and factual; empty string hides it.
-NOTICE = ('Character.AI is being sold in bankruptcy: the sale hearing, where the judge decides whether to approve the sale, was reported moved from December 3–4 to December 7–8, 2026. '
+NOTICE = ('Character.AI is being sold in bankruptcy: the sale hearing, where the judge decides whether to approve the sale, has moved from December 3–4 to December 7–8, 2026 (court notice filed November 30). '
           '<a href="/is-character-ai-shutting-down/">What it means for your chats</a>')
 
 # ── Q&A bank ──────────────────────────────────────────────────────────────────
@@ -50,17 +50,17 @@ QA = {
  "free": ("Is BotToBook free?",
   "Opening your Character.AI export, reading every chat, setting names, saving any chat as a text file or a SillyTavern chat file, and saving a character you created as a SillyTavern character card are free, and you can preview a short book from your own chats. Full PDF, EPUB and HTML books cost $4.99 once, with no subscription, on up to three devices. A sample export is loaded so you can try every button first."),
  "shutdown": ("Is Character.AI shutting down?",
-  "Not yet. Character.AI filed for Chapter 11 on October 12, 2026 and is being sold under court supervision, and the app still works. Smirks and Pangs Acquisition LLC is the lead bidder at $10 million for the app, user accounts and chats, and the judge confirmed it as the opening bid on November 30. The sale hearing, first set for December 3 and 4, was reported moved to December 7 and 8. Character.AI has said the platform could be wound down if no suitable buyer is found. Request your export now either way."),
+  "Not yet. Character.AI filed for Chapter 11 on October 12, 2026 and is being sold under court supervision, and the app still works. Smirks and Pangs Acquisition LLC is the lead bidder at $10 million for the app, user accounts and chats, and the judge confirmed it as the opening bid on November 30. The sale hearing, first set for December 3 and 4, was moved to December 7 and 8 by a court notice filed November 30. Character.AI has said the platform could be wound down if no suitable buyer is found. Request your export now either way."),
  "who_buying": ("Who is buying Character.AI?",
   "Two separate deals are on the table as of December 2, 2026. Disney offered $20 million for a non-exclusive license to some of Character.AI's technology, which does not include the app or users' chats. Smirks and Pangs Acquisition LLC, a company formed in Delaware on November 13, 2026, is the lead bidder at $10 million for the app, its AI models, user accounts and chats; the judge confirmed it as the opening bid on November 30. Rival bids were due November 24, and as of December 2 we have not seen a report of whether any rival bid came in."),
  "chats_sold": ("Will my Character AI chats be sold?",
-  "They are part of the proposed sale. Smirks and Pangs' $10 million bid covers the consumer app, user accounts and chats, so if the court approves it at the sale hearing (reported for December 7 and 8), your account and chats would pass to the new owner. A court-appointed consumer privacy ombudsman is reviewing the sale, and attorneys general from dozens of states and D.C. have objected, asking for minors' chats to be left out and for deletion rights to survive the sale."),
+  "They are part of the proposed sale. Smirks and Pangs' $10 million bid covers the consumer app, user accounts and chats, so if the court approves it at the sale hearing (now December 7 and 8), your account and chats would pass to the new owner. A court-appointed consumer privacy ombudsman is reviewing the sale, and attorneys general from dozens of states and D.C. have objected, asking for minors' chats to be left out and for deletion rights to survive the sale."),
  "export_in_time": ("Will my Character AI export arrive before the sale?",
   "Probably not before the sale hearing in early December. Character.AI says an export takes 3 to 4 weeks, so one requested in late November would arrive around mid to late December. The app keeps running during the sale, so request it anyway, save your most important chats by hand today, and download the ZIP within 7 days of the email."),
  "delete_account": ("Should I delete my Character AI account before the sale?",
   "That is your decision. Character.AI says you can delete your account or export your data, and that deletion is permanent. If you want both a copy and a deleted account, request the export first and delete only after you have downloaded and opened the ZIP, because deleting first may cost you the export. Since the export takes 3 to 4 weeks, waiting for it also means your data will probably still be in the account during the hearing; which matters more is up to you."),
  "bankrupt": ("Did Character.AI go bankrupt?",
-  "Character Technologies, the company behind Character.AI, filed for Chapter 11 bankruptcy in Delaware on October 12, 2026. It is using the case to sell the company under court supervision rather than to close it straight away, and the app keeps running during the sale. The sale hearing, first set for December 3 and 4, 2026, was reported moved to December 7 and 8."),
+  "Character Technologies, the company behind Character.AI, filed for Chapter 11 bankruptcy in Delaware on October 12, 2026. It is using the case to sell the company under court supervision rather than to close it straight away, and the app keeps running during the sale. The sale hearing, first set for December 3 and 4, 2026, was moved to December 7 and 8 by a court notice filed November 30."),
  "files": ("What files does BotToBook open?",
   "The official Character.AI export (the ZIP, or message.json, character.json and user.json from inside it), CAI Tools exports (JSON and Tavern JSONL), SillyTavern .jsonl chats, and most JSON files that hold a list of messages. When a file does record who spoke, BotToBook uses that instead of guessing. It saves chats as PDF, EPUB, HTML, text or SillyTavern chat files, and characters you created as SillyTavern character cards."),
  "pro": ("What do I get with BotToBook Pro?",
@@ -114,7 +114,7 @@ PAGES = [
   "title": "Is Character.AI Shutting Down? Bankruptcy Sale Dates & Your Chats",
   "description": "Character.AI is in bankruptcy and up for sale. The bidders, the sale hearing date, and how to keep your chats. Updated Dec 2, 2026.",
   "h1": "Is Character.AI shutting down?",
-  "answer": "Not yet. Character.AI filed for Chapter 11 on October 12, 2026 and is being sold under court supervision, and the app still works. The lead bid, $10 million from Smirks and Pangs Acquisition LLC, covers the app, user accounts and chats; the judge confirmed it as the opening bid on November 30. The sale hearing, first set for December 3 and 4, was reported moved to December 7 and 8. If no suitable buyer is found, Character.AI has said the platform could be wound down. Either way, save your chats now.",
+  "answer": "Not yet. Character.AI filed for Chapter 11 on October 12, 2026 and is being sold under court supervision, and the app still works. The lead bid, $10 million from Smirks and Pangs Acquisition LLC, covers the app, user accounts and chats; the judge confirmed it as the opening bid on November 30. The sale hearing, first set for December 3 and 4, was moved to December 7 and 8 by a court notice filed November 30. If no suitable buyer is found, Character.AI has said the platform could be wound down. Either way, save your chats now.",
   "body": """
 <h2>The dates</h2>
 <table class="facts"><caption>Character.AI's Chapter 11 sale, as reported up to December 2, 2026 (case 26-11603, US Bankruptcy Court, District of Delaware)</caption>
@@ -126,8 +126,8 @@ PAGES = [
 <tr><th scope="row">November 17</th><td>The court orders a consumer privacy ombudsman to review the sale of users' data.</td></tr>
 <tr><th scope="row">November 24</th><td>Deadline for rival bids.</td></tr>
 <tr><th scope="row">November 30</th><td>The judge signs an order confirming Smirks and Pangs' $10 million bid as the opening bid, overruling objections to that step. Objections to the sale itself are for the sale hearing.</td></tr>
-<tr><th scope="row">December 1</th><td>Auction date, for use only if a qualifying rival bid came in. As of December 2 we have not seen a report of whether it was held or of any result.</td></tr>
-<tr><th scope="row">December 7–8</th><td>The sale hearing, where the judge decides whether to approve the sale. It was first set for December 3–4; PPC Land reports it was moved to December 7–8 at a November 23 hearing, and a US Trustee filing gives December 7. Check the case website below for the current date.</td></tr>
+<tr><th scope="row">December 1</th><td>Auction date, for use only if a qualifying rival bid came in. The debtor's November 30 notice still listed it for 10 a.m. ET. As of December 2, no result had been filed on the case docket and we have not seen a report of one.</td></tr>
+<tr><th scope="row">December 7–8</th><td>The sale hearing, where the judge decides whether to approve the sale. It was first set for December 3–4; the debtor's Notice of Rescheduled Sale Hearing (Docket No. 269, filed November 30) moved it to December 7 and 8 at 9:30 a.m. ET. Check the case website below for the current date.</td></tr>
 </tbody></table>
 <p>Dates can move. Every filing is free to read on the court-approved claims agent's <a href="https://cases.stretto.com/chartech">case website (Stretto)</a>, and Character.AI posts updates on its own blog.</p>
 <h2>What happens to your chats</h2>
