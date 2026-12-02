@@ -8,7 +8,7 @@ EMAIL = "hello@yansquared.com"
 GITHUB = "https://github.com/helloyansquared/bottobook"
 CASE_SITE = "https://cases.stretto.com/chartech"   # court-approved claims agent: every filing, free
 # One-line notice under the home page intro. Keep it dated and factual; empty string hides it.
-NOTICE = ('Character.AI is being sold in bankruptcy: the sale hearing, where the judge decides whether to approve the sale, has moved from December 3–4 to December 7–8, 2026 (the company's court filing of November 30). '
+NOTICE = ('Character.AI is being sold in bankruptcy: the sale hearing, where the judge decides whether to approve the sale, has moved from December 3–4 to December 7–8, 2026 (per the company’s court filing of November 30). '
           '<a href="/is-character-ai-shutting-down/">What it means for your chats</a>')
 
 # ── Q&A bank ──────────────────────────────────────────────────────────────────
