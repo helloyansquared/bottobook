@@ -71,4 +71,4 @@ Not affiliated with Character Technologies, Inc. or Character.AI.
 ## Also by YanSquared
 
 - [FicToEpub](https://fictoepub.yansquared.com/) — AO3 HTML downloads to EPUB
-- [FicWrapped](https://ficwrapped.pages.dev/) — your AO3 year in review
+- [FicWrapped](https://ficwrapped.yansquared.com/) — your AO3 year in review
