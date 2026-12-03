@@ -885,11 +885,23 @@ const saved = store.get();
 if (SELF_HOSTED || (saved && saved.key)) setPro(true);
 // A stored key is checked again on load: refunded or disabled keys stop working. A failed check (offline,
 // server error) keeps the cached unlock; only a definitive answer from the licence service locks Pro.
+// The licence check can answer before the deferred /found.js has loaded, so its count waits for the page load then.
+const stepLater = (n, d) => window.Found || document.readyState === "complete" ? step(n, d) : addEventListener("load", () => step(n, d), { once: true });
 if (!SELF_HOSTED && saved && saved.key) {
   (async () => {
     try {
-      const r = await licence("validate", saved.key, saved.id);
+      let r = await licence("validate", saved.key, saved.id);
+      // This browser's activation was not confirmed (not valid, or not found). Our first buyer had to paste the
+      // key again 15 minutes after paying (2026-12-02), and MoveMyTodo's first buyer was locked out the same way
+      // with a good key, so ask about the key itself before locking: only a refunded, disabled or unknown key
+      // (or one bound to another product) locks Pro.
+      if (r.ok === false && (!r.error || r.error === "not_found") && saved.id) {
+        const k = await licence("validate", saved.key, "");
+        if (k.ok === true) { stepLater("lic", "inst-" + (r.error ? "404" : "false")); return; }
+        r = k;
+      }
       if (r.ok === false && (!r.error || ["not_found", "inactive", "wrong_product"].includes(r.error))) {
+        stepLater("lic", "locked-" + (r.error === "not_found" ? "404" : (r.error || "false")).replace(/_/g, ""));
         store.set(null); setPro(false);
         const m = $("keyMsg");
         if (m) { m.textContent = "Your Pro licence is no longer active (for example after a refund), so Pro is locked on this browser. The free preview and text export still work."; m.className = "bad"; }
