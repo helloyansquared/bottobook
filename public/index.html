@@ -916,10 +916,10 @@ if (!SELF_HOSTED && saved && saved.key) {
   (async () => {
     try {
       let r = await licence("validate", saved.key, saved.id);
-      // This browser's activation was not confirmed (not valid, or not found). Our first buyer had to paste the
-      // key again 15 minutes after paying (2026-12-02), and MoveMyTodo's first buyer was locked out the same way
-      // with a good key, so ask about the key itself before locking: only a refunded, disabled or unknown key
-      // (or one bound to another product) locks Pro.
+      // This browser's activation was not confirmed (not valid, or not found). Ask about the key itself before
+      // locking, so only a refunded, disabled or unknown key (or one bound to another product) locks Pro, and
+      // count each case as s:lic. (Added after our first buyer pasted the key again 15 minutes after paying,
+      // 2026-12-02; what caused that was not established.)
       if (r.ok === false && (!r.error || r.error === "not_found") && saved.id) {
         const k = await licence("validate", saved.key, "");
         if (k.ok === true) { stepLater("lic", "inst-" + (r.error ? "404" : "false")); return; }
