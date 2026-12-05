@@ -2,13 +2,13 @@
 # from the same strings, so they can't drift), the export facts table, and the guide pages.
 # Plain text in Q&A answers (no HTML) so the JSON-LD and the page say exactly the same thing.
 
-LAST_UPDATED = "2026-12-03"      # visible "Last updated" + dateModified
+LAST_UPDATED = "2026-12-05"      # visible "Last updated" + dateModified
 PUBLISHED = "2026-11-25"
 EMAIL = "hello@yansquared.com"
 GITHUB = "https://github.com/helloyansquared/bottobook"
 CASE_SITE = "https://cases.stretto.com/chartech"   # court-approved claims agent: every filing, free
 # One-line notice under the home page intro. Keep it dated and factual; empty string hides it.
-NOTICE = ('Character.AI’s bankruptcy auction is over: Smirks and Pangs won the app and users’ chats with a $24.7 million bid (company’s court notice of December 2). The judge decides whether to approve the sale on December 7–8, 2026. '
+NOTICE = ('Character.AI’s bankruptcy auction is over: Smirks and Pangs won the app and users’ chats with a $24.7 million bid (company’s court notice of December 2). The judge decides whether to approve the sale at a hearing set for December 7–8, 2026; states and the privacy ombudsman have asked to move it to the week of December 14. '
           '<a href="/is-character-ai-shutting-down/">What it means for your chats</a>')
 
 # ── Q&A bank ──────────────────────────────────────────────────────────────────
@@ -50,13 +50,13 @@ QA = {
  "free": ("Is BotToBook free?",
   "Opening your Character.AI export, reading every chat, setting names, saving any chat as a text file or a SillyTavern chat file, and saving a character you created as a SillyTavern character card are free, and you can preview a short book from your own chats. Full PDF, EPUB and HTML books cost $4.99 once, with no subscription, on up to three devices. A sample export is loaded so you can try every button first."),
  "shutdown": ("Is Character.AI shutting down?",
-  "Not yet. Character.AI filed for Chapter 11 on October 12, 2026 and is being sold under court supervision, and the app still works. At the December 1 auction, Smirks and Pangs Acquisition LLC won the app, user accounts and chats with $24.7 million plus non-cash consideration, up from its $10 million opening bid; Immersive Holdings LLC is the back-up bidder at $22.5 million. The judge decides whether to approve the sale at a hearing on December 7 and 8. Request your export now either way."),
+  "Not yet. Character.AI filed for Chapter 11 on October 12, 2026 and is being sold under court supervision, and the app still works. At the December 1 auction, Smirks and Pangs Acquisition LLC won the app, user accounts and chats with $24.7 million plus non-cash consideration, up from its $10 million opening bid; Immersive Holdings LLC is the back-up bidder at $22.5 million. Character.AI says the buyer intends to keep the app running. The judge decides whether to approve the sale at a hearing set for December 7 and 8; states and the privacy ombudsman have asked to move it to the week of December 14. Request your export now either way."),
  "who_buying": ("Who is buying Character.AI?",
-  "Two buyers won at the December 1 auction, according to the notice the company filed with the court on December 2, 2026. Smirks and Pangs Acquisition LLC, a company formed in Delaware on November 13, 2026, won the “Platform Assets” with $24.7 million plus non-cash consideration, after opening at $10 million; earlier filings describe its bid as covering the app, its AI models, user accounts and chats. Immersive Holdings LLC is the back-up bidder at $22.5 million plus non-cash consideration. Disney won the assets it bid for with $20 million; earlier filings describe that deal as a non-exclusive license to some of Character.AI's technology, not including the app or users' chats. The judge decides whether to approve the sale on December 7 and 8."),
+  "Two buyers won at the December 1 auction, according to the notice the company filed with the court on December 2, 2026. Smirks and Pangs Acquisition LLC, a company formed in Delaware on November 13, 2026, won the “Platform Assets” with $24.7 million plus non-cash consideration, after opening at $10 million; earlier filings describe its bid as covering the app, its AI models, user accounts and chats. Immersive Holdings LLC is the back-up bidder at $22.5 million plus non-cash consideration. Disney won the assets it bid for with $20 million; earlier filings describe that deal as a non-exclusive license to some of Character.AI's technology, not including the app or users' chats. The judge decides whether to approve the sale at a hearing set for December 7 and 8; states and the privacy ombudsman have asked to move it to the week of December 14."),
  "chats_sold": ("Will my Character AI chats be sold?",
-  "They are part of the sale. Smirks and Pangs won the consumer app, user accounts and chats with a $24.7 million bid at the December 1 auction, so if the court approves the sale at the hearing on December 7 and 8, your account and chats would pass to the new owner. A court-appointed consumer privacy ombudsman is reviewing the sale, and attorneys general from dozens of states and D.C. have objected, asking for minors' chats to be left out and for deletion rights to survive the sale."),
+  "They are part of the sale. Smirks and Pangs won the consumer app, user accounts and chats with a $24.7 million bid at the December 1 auction, so if the court approves the sale, your account, characters and chats would pass to the new owner. Character.AI says accounts of users under 18, and their data, will not transfer. A court-appointed consumer privacy ombudsman is reviewing the sale, and attorneys general from dozens of states and D.C. have objected, asking for minors' chats to be left out and for deletion rights to survive the sale."),
  "export_in_time": ("Will my Character AI export arrive before the sale?",
-  "Probably not before the sale hearing in early December. Character.AI says an export takes 3 to 4 weeks, so one requested in late November would arrive around mid to late December. The app keeps running during the sale, so request it anyway, save your most important chats by hand today, and download the ZIP within 7 days of the email."),
+  "Probably not. Character.AI says an export takes 3 to 4 weeks, so one requested in early December would arrive around late December or early January, after the sale hearing and around the time Character.AI expects the sale to close (on or about December 31). The app keeps running during the sale, so request it anyway, save your most important chats by hand today, and download the ZIP within 7 days of the email."),
  "delete_account": ("Should I delete my Character AI account before the sale?",
   "That is your decision. Character.AI says you can delete your account or export your data, and that deletion is permanent. If you want both a copy and a deleted account, request the export first and delete only after you have downloaded and opened the ZIP, because deleting first may cost you the export. Since the export takes 3 to 4 weeks, waiting for it also means your data will probably still be in the account during the hearing; which matters more is up to you."),
  "bankrupt": ("Did Character.AI go bankrupt?",
@@ -112,12 +112,12 @@ PAGES = [
   "news": True,
   "crumb": "Is Character.AI shutting down?",
   "title": "Is Character.AI Shutting Down? Bankruptcy Sale Dates & Your Chats",
-  "description": "Character.AI is in bankruptcy: who won the auction, when the judge rules on the sale, and how to keep your chats. Updated Dec 3, 2026.",
+  "description": "Character.AI is in bankruptcy: who won the auction, when the judge rules on the sale, and how to keep your chats. Updated Dec 5, 2026.",
   "h1": "Is Character.AI shutting down?",
-  "answer": "Not yet. Character.AI filed for Chapter 11 on October 12, 2026 and is being sold under court supervision, and the app still works. At the December 1 auction, Smirks and Pangs Acquisition LLC won the app, user accounts and chats with $24.7 million plus non-cash consideration, up from its $10 million opening bid; Immersive Holdings LLC is the back-up bidder at $22.5 million. The judge decides whether to approve the sale at a hearing on December 7 and 8. Either way, save your chats now.",
+  "answer": "Not yet. Character.AI filed for Chapter 11 on October 12, 2026 and is being sold under court supervision, and the app still works. At the December 1 auction, Smirks and Pangs Acquisition LLC won the app, user accounts and chats with $24.7 million plus non-cash consideration, up from its $10 million opening bid; Immersive Holdings LLC is the back-up bidder at $22.5 million. Character.AI says the buyer intends to keep the app running. The judge decides whether to approve the sale at a hearing set for December 7 and 8; states and the privacy ombudsman have asked to move it to the week of December 14. Either way, save your chats now.",
   "body": """
 <h2>The dates</h2>
-<table class="facts"><caption>Character.AI's Chapter 11 sale, as reported up to December 3, 2026 (case 26-11603, US Bankruptcy Court, District of Delaware)</caption>
+<table class="facts"><caption>Character.AI's Chapter 11 sale, as reported up to December 5, 2026 (case 26-11603, US Bankruptcy Court, District of Delaware)</caption>
 <thead><tr><th scope="col">Date (2026)</th><th scope="col">What happened or is scheduled</th></tr></thead>
 <tbody>
 <tr><th scope="row">October 12</th><td>Character Technologies, Inc. files for Chapter 11 to sell the company under court supervision; the app and paid subscriptions keep running. Disney is the first bidder: $20 million for a non-exclusive license to some of Character.AI's technology, not including the app or users' chats.</td></tr>
@@ -127,14 +127,15 @@ PAGES = [
 <tr><th scope="row">November 24</th><td>Deadline for rival bids.</td></tr>
 <tr><th scope="row">November 30</th><td>The judge signs an order confirming Smirks and Pangs' $10 million bid as the opening bid, overruling objections to that step. Objections to the sale itself are for the sale hearing.</td></tr>
 <tr><th scope="row">December 1</th><td>The auction is held in person. Smirks and Pangs wins the platform assets (the app, the AI models, user accounts and chats) with $24.7 million plus non-cash consideration; Immersive Holdings LLC is the back-up bidder at $22.5 million plus non-cash consideration. Disney's $20 million bid wins the assets it bid for, with no back-up bidder.</td></tr>
-<tr><th scope="row">December 2</th><td>The debtor files its Notice of Winning Bidder and Back-Up Bidder (Docket No. 286) with these results.</td></tr>
+<tr><th scope="row">December 2</th><td>The debtor files its Notice of Winning Bidder and Back-Up Bidder (Docket No. 286) with these results. The same day, Character.AI announces the result and says Smirks and Pangs intends to keep operating the platform, with users' accounts, characters and chat histories moving with it, that no accounts of users under 18 or their data will transfer, and that it expects both deals to close on or about December 31.</td></tr>
+<tr><th scope="row">December 3</th><td>Attorneys general from 40 states and D.C., joined by the consumer privacy ombudsman, ask the judge to move the sale hearing to the week of December 14 (Docket No. 298) and to hear that request on December 4; the creditors' committee supports a delay and Disney opposes it. As of December 5 we have not seen a ruling on that request.</td></tr>
 <tr><th scope="row">December 7–8</th><td>The sale hearing, where the judge decides whether to approve the sale. It was first set for December 3–4; the debtor's Notice of Rescheduled Sale Hearing (Docket No. 269, filed November 30) moved it to December 7 and 8 at 9:30 a.m. ET. Check the case website below for the current date.</td></tr>
 </tbody></table>
 <p>Dates can move. Every filing is free to read on the court-approved claims agent's <a href="https://cases.stretto.com/chartech">case website (Stretto)</a>, and Character.AI posts updates on its own blog.</p>
 <h2>What happens to your chats</h2>
 <ul>
 <li><b>Right now:</b> nothing changes. You can chat, export your data or delete your account as before.</li>
-<li><b>If the sale to Smirks and Pangs is approved:</b> the app, your account and your chats pass to the new owner, which may keep the app running.</li>
+<li><b>If the sale to Smirks and Pangs is approved:</b> the app, your account and your chats pass to the new owner. Character.AI says the buyer intends to keep the app running and that accounts of users under 18 won't transfer. Character.AI says it expects the sale to close on or about December 31.</li>
 <li><b>If that sale does not go through:</b> Immersive Holdings LLC's back-up bid ($22.5 million) is there for that case. Character.AI has said the platform could be wound down if no suitable buyer is found, and your chats could then be lost.</li>
 </ul>
 <p>Attorneys general from dozens of states and D.C. have objected to the sale. They want minors' chats left out and want users' right to delete their data to survive the sale. The judge is expected to weigh that at the hearing.</p>
