@@ -2,7 +2,7 @@
 # from the same strings, so they can't drift), the export facts table, and the guide pages.
 # Plain text in Q&A answers (no HTML) so the JSON-LD and the page say exactly the same thing.
 
-LAST_UPDATED = "2026-12-06"      # visible "Last updated" + dateModified
+LAST_UPDATED = "2026-12-06"      # llms.txt "Last updated"; each page shows its own content date (build.py)
 PUBLISHED = "2026-11-25"
 EMAIL = "hello@yansquared.com"
 GITHUB = "https://github.com/helloyansquared/bottobook"

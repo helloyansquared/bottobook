@@ -26,10 +26,11 @@ pub = root / 'public'
 esc = lambda s: H.escape(s, quote=True)
 tx = lambda s: H.escape(s, quote=False)
 U = lambda slug='': site + (slug + '/' if slug else '')
-_d = __import__('datetime').date.fromisoformat(C.LAST_UPDATED); upd_human = f"{_d:%B} {_d.day}, {_d:%Y}"  # no %-d: it fails on Windows
+def human(iso):
+    d = __import__('datetime').date.fromisoformat(iso); return f"{d:%B} {d.day}, {d:%Y}"  # no %-d: it fails on Windows
 # Sitemap <lastmod> per page. Bing distrusts sitemaps whose dates all move together, and Google only uses
 # lastmod that is "consistently and verifiably accurate". A page keeps its previous date unless its <main>
-# content changed; dates shown on the page (the site-wide "Last updated") and ?v= asset versions are left out
+# content changed; dates shown on the page (its "Last updated") and ?v= asset versions are left out
 # of the comparison, so bumping LAST_UPDATED alone changes no lastmod.
 import datetime as _dt
 _MONTHS = "January|February|March|April|May|June|July|August|September|October|November|December"
@@ -47,6 +48,17 @@ def lastmod(url, base, fallback):
     if rel in _LM_OLD and f.exists() and _LM_OLD[rel] == _fp(f.read_text(encoding="utf-8")):
         return _LM_PREV.get(url, fallback)
     return _dt.date.today().isoformat()
+# Each page's visible "Last updated" and JSON-LD dateModified use the same date as its sitemap lastmod, so a page
+# whose text did not change does not claim to be updated. Pages are rendered with a placeholder date (removed by
+# _fp like any date), then the placeholder is swapped for the page's own date before the file is written.
+_PH_ISO, _PH_HUMAN = "1900-01-01", "January 1, 1900"
+PAGE_DATES = {}
+def dated(url, h):
+    rel = url[len(site):] + "index.html"
+    d = _LM_PREV.get(url, C.LAST_UPDATED) if rel in _LM_OLD and _LM_OLD[rel] == _fp(h) else _dt.date.today().isoformat()
+    assert _PH_ISO in h and _PH_HUMAN in h, url
+    PAGE_DATES[url] = d
+    return h.replace(_PH_ISO, d).replace(_PH_HUMAN, human(d))
 
 FONT_FACES = ''.join(f'@font-face{{font-family:"{fam}";src:url(/fonts/{f}.woff2) format("woff2");font-weight:{w};font-display:swap}}\n'
   for fam, f, w in [("Fraunces","fraunces-latin-600-normal",600),("Fraunces","fraunces-latin-700-normal",700),
@@ -74,7 +86,7 @@ head = (f'<link rel="canonical" href="{site}">\n<link rel="icon" href="/favicon.
 app = {"@type": "WebApplication", "@id": U() + "#app", "name": "BotToBook", "alternateName": "BotToBook Character.AI export viewer", "url": U(),
        "description": "Browser-based viewer for Character.AI data exports that turns chats into PDF, EPUB or HTML books. Files are processed on the device and never uploaded.",
        "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript. Current Chrome, Edge, Firefox or Safari.",
-       "image": U() + "og.png", "isAccessibleForFree": True, "inLanguage": "en-US", "datePublished": C.PUBLISHED, "dateModified": C.LAST_UPDATED,
+       "image": U() + "og.png", "isAccessibleForFree": True, "inLanguage": "en-US", "datePublished": C.PUBLISHED, "dateModified": _PH_ISO,
        "publisher": {"@id": U() + "#org"},
        "featureList": ["Opens the password-protected Character.AI export ZIP in the browser", "Reads message.json, character.json and user.json",
                        "Reads CAI Tools JSON, Tavern JSONL and SillyTavern .jsonl", "PDF book with cover, chapters and page numbers", "SillyTavern chat files (.jsonl) with original dates", "SillyTavern character cards (Character Card V2, .png and .json) for characters you created",
@@ -85,7 +97,7 @@ home_ld = ld([{"@context": "https://schema.org", **ORG},
               {"@context": "https://schema.org", "@type": "WebSite", "@id": U() + "#site", "name": "BotToBook", "url": U(), "inLanguage": "en-US", "publisher": {"@id": U() + "#org"}},
               {"@context": "https://schema.org", **app}, faq_ld(C.HOME_FAQ)])
 for k, v in {'<!--SEO-HEAD-->': head, '<!--LDJSON-->': home_ld, '<!--HOME-FAQ-->': faq_html(C.HOME_FAQ), '<!--FACTS-->': C.facts_table(),
-             '<!--FOOTLINKS-->': FOOTLINKS, '<!--NOTICE-->': (f'<p class="notice">{C.NOTICE}</p>' if C.NOTICE else ''), '<!--UPDATED-->': upd_human, '{GITHUB}': C.GITHUB, '{EMAIL}': C.EMAIL}.items():
+             '<!--FOOTLINKS-->': FOOTLINKS, '<!--NOTICE-->': (f'<p class="notice">{C.NOTICE}</p>' if C.NOTICE else ''), '<!--UPDATED-->': _PH_HUMAN, '{GITHUB}': C.GITHUB, '{EMAIL}': C.EMAIL}.items():
     assert k in s, k
     s = s.replace(k, v)
 if product:
@@ -93,7 +105,7 @@ if product:
     s = s.replace('__PRODUCT_ID__', product)
     fn = root / 'functions/api/license.js'
     fn.write_text(re.sub(r'const PRODUCT_ID = "[^"]*";', f'const PRODUCT_ID = "{product}";', fn.read_text()))
-(pub / 'index.html').write_text(s)
+(pub / 'index.html').write_text(dated(U(), s))
 
 # ── Sub-pages ─────────────────────────────────────────────────────────────────
 PAGE_CSS = FONT_FACES + """:root{color-scheme:light dark;--bg:light-dark(#fffdf9,#120c18);--ink:light-dark(#21182b,#f1eaf6);--soft:light-dark(#6a5e74,#b5a8c0);--paper:light-dark(#f7f1e7,#1c1424);--line:light-dark(#e6dccd,#352944);--cloth:#3b2350;--cloth2:light-dark(#2c1a3d,#1a1024);--gold:#f2b33d;--goldink:light-dark(#9a5f00,#f6c76a)}
@@ -145,7 +157,7 @@ def shell(title, desc, canon, h1, crumb, body_html, ldnodes):
 <main class="wrap">
 {body_html}
 </main>
-<footer><div class="wrap">{FOOTLINKS}BotToBook is an independent tool. It is not affiliated with, endorsed by or connected to Character Technologies, Inc. or Character.AI. Questions: <a href="mailto:{C.EMAIL}">{C.EMAIL}</a> · Last updated: {upd_human}</div></footer>
+<footer><div class="wrap">{FOOTLINKS}BotToBook is an independent tool. It is not affiliated with, endorsed by or connected to Character Technologies, Inc. or Character.AI. Questions: <a href="mailto:{C.EMAIL}">{C.EMAIL}</a> · Last updated: {_PH_HUMAN}</div></footer>
 </body>
 </html>
 """
@@ -158,20 +170,20 @@ def crumbs_ld(name, url):
 for p in C.PAGES:
     url = U(p['slug'])
     body = (f'<p class="answer">{tx(p["answer"])}</p>\n<a class="cta" href="/">Open my export in BotToBook</a>\n'
-            f'<p class="meta">Last updated: <time datetime="{C.LAST_UPDATED}">{upd_human}</time>{"" if p.get("news") else " · Free to read, nothing uploaded"}</p>\n'
+            f'<p class="meta">Last updated: <time datetime="{_PH_ISO}">{_PH_HUMAN}</time>{"" if p.get("news") else " · Free to read, nothing uploaded"}</p>\n'
             + p['body'].replace('{FACTS}', C.facts_table())
             + f'\n<h2>Questions</h2>\n{faq_html(p["faq"])}\n'
             + '<aside class="related"><b>Related guides</b><ul>' + ''.join(f'<li><a href="/{s}/">{tx(PAGES[s]["title"])}</a></li>' for s in p['links'])
             + '<li><a href="/">BotToBook: Character.AI chat to PDF &amp; EPUB</a></li></ul></aside>')
     article = {"@context": "https://schema.org", "@type": "TechArticle", "headline": p['title'], "description": p['description'], "url": url,
-               "inLanguage": "en-US", "datePublished": C.PUBLISHED, "dateModified": C.LAST_UPDATED,
+               "inLanguage": "en-US", "datePublished": C.PUBLISHED, "dateModified": _PH_ISO,
                "author": {"@id": U() + "#org"}, "publisher": {"@context": "https://schema.org", **ORG}, "mainEntityOfPage": url}
     out = pub / p['slug']; out.mkdir(exist_ok=True)
-    (out / 'index.html').write_text(shell(p['title'], p['description'], url, p['h1'], p['crumb'], body, [crumbs_ld(p['crumb'], url), article, faq_ld(p['faq'])]))
+    (out / 'index.html').write_text(dated(url, shell(p['title'], p['description'], url, p['h1'], p['crumb'], body, [crumbs_ld(p['crumb'], url), article, faq_ld(p['faq'])])))
 
 # Privacy & refunds
 priv = f"""<p class="answer">BotToBook opens your Character.AI export and makes your books inside your own browser. Your chats are never uploaded, stored or seen by us. This page explains the few things that do leave your device.</p>
-<p class="meta">Last updated: <time datetime="{C.LAST_UPDATED}">{upd_human}</time></p>
+<p class="meta">Last updated: <time datetime="{_PH_ISO}">{_PH_HUMAN}</time></p>
 <h2>Your chats</h2><p>The ZIP or JSON files you open are read by JavaScript on the page. Decryption, reading and book-making all happen on your device. Nothing from your export is sent to a server.</p>
 <h2>License keys</h2><p>When you activate BotToBook Pro, your license key is sent to our small checking service (a Cloudflare Pages Function), which asks Dodo Payments whether the key is valid for BotToBook. The key and an activation ID are saved in your browser's local storage so Pro stays unlocked. We don't receive your chats, and the checking service doesn't keep the key.</p>
 <h2>Payments</h2><p>Payments are processed by Dodo Payments, the merchant of record, which handles your card details, sales tax and receipts under its own privacy policy. We never see your card number.</p>
@@ -179,8 +191,8 @@ priv = f"""<p class="answer">BotToBook opens your Character.AI export and makes 
 <h2>Refunds</h2><p>If BotToBook doesn't work with your export, email <a href="mailto:{C.EMAIL}">{C.EMAIL}</a> within 14 days of buying and we'll refund you.</p>
 <h2>Contact</h2><p>BotToBook is an independent tool by YanSquared. Email <a href="mailto:{C.EMAIL}">{C.EMAIL}</a>.</p>"""
 (pub / 'privacy').mkdir(exist_ok=True)
-(pub / 'privacy/index.html').write_text(shell('Privacy & Refunds | BotToBook', 'How BotToBook handles your Character.AI export (it stays on your device), license keys, payments and refunds.',
-                                             U('privacy'), 'Privacy & refunds', 'Privacy & refunds', priv, [crumbs_ld('Privacy & refunds', U('privacy'))]))
+(pub / 'privacy/index.html').write_text(dated(U('privacy'), shell('Privacy & Refunds | BotToBook', 'How BotToBook handles your Character.AI export (it stays on your device), license keys, payments and refunds.',
+                                             U('privacy'), 'Privacy & refunds', 'Privacy & refunds', priv, [crumbs_ld('Privacy & refunds', U('privacy'))])))
 
 # ── robots, sitemap, llms.txt ─────────────────────────────────────────────────
 (pub / 'robots.txt').write_text(f"""User-agent: *
@@ -202,6 +214,7 @@ Allow: /
 Sitemap: {site}sitemap.xml
 """)
 urls = [U()] + [U(p['slug']) for p in C.PAGES] + [U('privacy')]
+assert all(PAGE_DATES[u] == lastmod(u, site, C.LAST_UPDATED) for u in urls), "a page's shown date differs from its sitemap lastmod"
 (pub / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + ''.join(f'  <url><loc>{u}</loc><lastmod>{lastmod(u, site, C.LAST_UPDATED)}</lastmod></url>\n' for u in urls) + '</urlset>\n')
 facts_txt = '\n'.join(f'- {re.sub("<[^>]+>", "", a)}: {re.sub("<[^>]+>", "", b)}' for a, b in C.FACTS_ROWS)
