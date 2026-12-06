@@ -38,7 +38,7 @@ Character.AI says a data export can take 3 to 4 weeks to arrive. When it is read
 Wait first, then check the right inbox. Character.AI says an export can take 3 to 4 weeks, so no email in the first few weeks is normal. Character.AI sends the download link to the email address associated with your account, so check that inbox, including spam and other folders. If the email came but the link has expired (it works for 7 days from when the email was sent), try requesting the export again from the same settings page.
 
 ### Can I get back deleted Character AI chats?
-Probably not. Character.AI's help center doesn't describe any way to restore a deleted chat (checked 27 November 2026), and it says account deletion is permanent and cannot be reversed. BotToBook can't recover them either: it only reads the export file you give it. To keep the chats you still have, request your export now.
+Probably not. Character.AI's help center doesn't describe any way to restore a deleted chat (checked 6 December 2026), and it says account deletion is permanent and cannot be reversed. BotToBook can't recover them either: it only reads the export file you give it. To keep the chats you still have, request your export now.
 
 ### How do I turn my Character AI chats into a PDF?
 Request your data export in Character.AI settings. When the email arrives, drop the ZIP on BotToBook and enter your account email in lowercase as the password. Pick the chats, type the character's name, press PDF book, then choose Save as PDF in the print dialog. Each chat becomes a chapter with page numbers.
