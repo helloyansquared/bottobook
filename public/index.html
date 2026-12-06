@@ -663,7 +663,8 @@ const SELF_HOSTED = !PRODUCT_ID.startsWith("pdt_");
 // Funnel steps (anonymous, once per tab each; the sample export is not counted): start = a real export opened,
 // wall = a Pro limit reached (book / st / cards), save = a file made (its type), buy = checkout opened, paid = Pro unlocked.
 const step = (n, d) => { if (window.Found && Found.step) Found.step(n, d); };
-const BUY_URL = !SELF_HOSTED ? `https://checkout.dodopayments.com/buy/${PRODUCT_ID}?quantity=1&redirect_url=${encodeURIComponent(SITE + "?unlock=1")}` : "";
+const BUY_URL = !SELF_HOSTED ? `https://checkout.dodopayments.com/buy/${PRODUCT_ID}?quantity=1&singlePage=true&redirect_url=${encodeURIComponent(SITE + "?unlock=1")}` : "";
+// singlePage: Dodo one-page checkout, Apple Pay / Google Pay at the top and only country + postcode (the default two-page checkout hides them behind a details form).
 const LKEY = "bottobook.licence";
 const st = { chats: [], characters: [], cards: [], userName: "", sel: 0, sample: true, pro: false, pending: null };
 let dl = null;
