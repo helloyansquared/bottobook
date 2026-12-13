@@ -120,6 +120,14 @@ code{font:.92em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:
 footer{background:var(--cloth2);color:#dccfe8;font-size:14px;padding:28px 0}footer a{color:#fff}
 .notice{margin:14px 0 0;padding:10px 14px;border-left:4px solid var(--gold);background:rgba(255,255,255,.08);font-size:15px;max-width:720px}.notice a{color:#fff;font-weight:600}
 .banner{background:var(--gold);color:#2a1a00;padding:12px 0;font-weight:500}.banner .wrap{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.banner #paidText{min-width:0;overflow-wrap:anywhere}
+.keybox{display:flex;flex-wrap:wrap;gap:8px;align-items:center;flex:1 1 320px;min-width:0}
+.keybox input{flex:1 1 200px;min-width:0;max-width:100%;min-height:42px;padding:0 12px;border:1px solid rgba(42,26,0,.35);border-radius:10px;background:#fffdf8;color:#2a1a00;font:14px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.banner .btn.plain{min-height:42px;border-color:rgba(42,26,0,.45);color:#2a1a00;background:rgba(255,255,255,.35)}
+.wallcta{display:grid;gap:10px;margin:0;padding:12px 14px;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:10px;background:light-dark(#fff7e6,#2a2010);min-width:0;max-width:100%}
+.wallcta p{margin:0;font-size:14.5px;line-height:1.45;color:var(--ink);overflow-wrap:anywhere}
+.wallcta .btns{align-items:center}
+@media(max-width:600px){.wallcta .btn{flex:1 1 100%;white-space:normal}.keybox .btn{flex:1 1 100%}}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,390px);gap:24px 44px;align-items:start}
 .tiers{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:18px 20px}
 .tiers .why{font:600 19px/1.3 Fraunces,Georgia,serif;color:#fff;margin:0 0 14px;max-width:none}
@@ -139,7 +147,7 @@ footer{background:var(--cloth2);color:#dccfe8;font-size:14px;padding:28px 0}foot
 </style>
 </head>
 <body>
-<div class="banner" id="paidBanner" hidden><div class="wrap" id="paidText"></div></div>
+<div class="banner" id="paidBanner" hidden><div class="wrap"><span id="paidText"></span><div class="keybox" id="paidKeyBox" hidden><input type="text" id="paidKey" readonly aria-label="Your license key"><button type="button" class="btn plain" id="paidCopy">Copy license key</button></div></div></div>
 <header class="top"><div class="wrap">
   <div class="brand"><i></i>BotToBook</div>
   <div class="hero">
@@ -152,7 +160,7 @@ footer{background:var(--cloth2);color:#dccfe8;font-size:14px;padding:28px 0}foot
       <p class="why">Getting your chats out is free. Pro turns them into a finished book.</p>
       <div class="cols">
         <div><b>Free</b><ul><li>Read every chat in your export</li><li>Save chats as text or SillyTavern files, one at a time</li><li>Save characters you made as SillyTavern cards, one at a time</li><li>Preview your book: the first 30 messages</li></ul></div>
-        <div class="pt"><b>Pro · $4.99 once</b><ul><li>Full PDF, EPUB and HTML books</li><li>Every chat, in one book or one at a time</li><li>All your chats and characters for SillyTavern in one go</li><li>Up to 3 devices, no subscription</li></ul></div>
+        <div class="pt"><b>Pro · $4.99 once</b><ul><li>Full PDF, EPUB and HTML books</li><li>Every chat, in one book or one at a time</li><li>All your chats and characters for SillyTavern in one go</li><li>Up to 10 browsers, no subscription</li></ul></div>
       </div>
       <p class="fine">Try every button on the sample below before you pay. Doesn't work with your export? Refund within 14 days. <a href="#pricing">Full comparison</a></p>
       <p class="brief"><b>Free:</b> read every chat, save chats one at a time, preview your book.</p>
@@ -211,9 +219,10 @@ footer{background:var(--cloth2);color:#dccfe8;font-size:14px;padding:28px 0}foot
         <button class="btn plain" id="mkCard" type="button">SillyTavern character card</button>
       </div>
       <p class="msg" id="msg" role="status"></p>
+      <div class="wallcta" id="wallCta" hidden><p id="wallText"></p><div class="btns"><a class="btn gold" id="wallBuy" href="#" target="_blank" rel="noopener">Unlock Pro · $4.99 once</a><button class="linkbtn" id="wallKey" type="button">Already have a key?</button></div></div>
       <div class="out" id="out"></div>
       <div class="pro" id="proBox">
-        <p><b>BotToBook Pro — $4.99 once.</b> Full PDF, EPUB and HTML books of all your chats, as many as you like, on 3 devices, plus all selected chats as SillyTavern files in one ZIP, and all the characters you created as SillyTavern character cards in one ZIP. Free: read every chat, save any chat as a text or SillyTavern file one at a time, save a character card one at a time, and preview a short book. The sample works without Pro, so you can try every button first.</p>
+        <p><b>BotToBook Pro — $4.99 once.</b> Full PDF, EPUB and HTML books of all your chats, as many as you like, on up to 10 browsers, plus all selected chats as SillyTavern files in one ZIP, and all the characters you created as SillyTavern character cards in one ZIP. Free: read every chat, save any chat as a text or SillyTavern file one at a time, save a character card one at a time, and preview a short book. The sample works without Pro, so you can try every button first.</p>
         <div class="btns"><a class="btn gold" id="buy" href="#" target="_blank" rel="noopener">Unlock Pro for $4.99</a></div>
         <small>Secure checkout by Dodo Payments opens in a new tab; this tab unlocks by itself when you've paid. Tax included. You may be charged in your local currency.</small>
         <div class="keyrow"><input type="text" id="key" placeholder="Already bought? Paste your license key" autocomplete="off" aria-label="License key"><button class="btn plain" id="keyGo" type="button">Activate</button></div>
@@ -244,7 +253,7 @@ footer{background:var(--cloth2);color:#dccfe8;font-size:14px;padding:28px 0}foot
   <p class="lede">A typeset book, not a printout: a cover, contents, a chapter per chat, page numbers — and an EPUB that works on Kindle.</p>
   <div class="price">
     <div><span>Free</span><b>$0</b><ul><li>Open the export ZIP (password is your account email) or message.json</li><li>Read and browse every chat</li><li>Swap sides, add names</li><li>Download any chat as a text file</li><li>Download any chat as a SillyTavern file</li><li>Save a character you created as a SillyTavern character card, one at a time</li><li>Preview a short book from your own chats</li></ul></div>
-    <div class="hi"><span>Pro · one-time</span><b>$4.99</b><ul><li>PDF book: cover, a chapter per chat, page numbers</li><li>EPUB for Kindle, Kobo, Apple Books</li><li>Single-file HTML book that opens anywhere</li><li>All your chats in one book, or one at a time</li><li>Selected chats as SillyTavern files, in one ZIP</li><li>All the characters you created as SillyTavern character cards, in one ZIP</li><li>Use it on 3 devices · no subscription</li><li>License key emailed to you</li></ul></div>
+    <div class="hi"><span>Pro · one-time</span><b>$4.99</b><ul><li>PDF book: cover, a chapter per chat, page numbers</li><li>EPUB for Kindle, Kobo, Apple Books</li><li>Single-file HTML book that opens anywhere</li><li>All your chats in one book, or one at a time</li><li>Selected chats as SillyTavern files, in one ZIP</li><li>All the characters you created as SillyTavern character cards, in one ZIP</li><li>Use it on up to 10 browsers · no subscription</li><li>License key emailed to you</li></ul></div>
   </div>
 </section>
 
@@ -651,8 +660,15 @@ function setPro(on) {
   document.querySelectorAll("[data-lock]").forEach(el => el.hidden = st.pro || st.sample);
   $("proBox").hidden = st.pro;
   $("tiers").hidden = st.pro; // the free-vs-Pro card in the header is only for people who haven't bought
+  if (st.pro) hideWall();
   cardList();
 }
+// The buy card right under the message, shown where a Pro limit was just reached (kind: book / st / cards).
+function showWall(kind, text) {
+  if (st.pro || st.sample) return;
+  st.wallKind = kind; $("wallText").textContent = text; $("wallCta").hidden = false;
+}
+function hideWall() { st.wallKind = ""; $("wallCta").hidden = true; }
 // The characters found in the export (it only holds ones the account created), plus "all" when there are several.
 function cardList() {
   const n = st.cards.length, pick = $("cardPick"), was = pick.value, seen = new Map();
@@ -668,7 +684,7 @@ function load(parsed, sample) {
   st.chats = parsed.chats.map(c => ({ ...c, include: true })); st.characters = parsed.characters; st.cards = parsed.cards || []; st.userName = parsed.userName; st.sel = 0; st.sample = sample;
   $("charList").innerHTML = st.characters.map(n => `<option value="${CORE.esc(n)}">`).join("");
   $("bTitle").value = sample ? "The Lighthouse Letters" : st.chats.length === 1 ? CORE.chapterTitle(st.chats[0], st.userName) : (st.userName ? `${st.userName}'s Character.AI chats` : "My Character.AI chats");
-  $("sampleNote").hidden = !sample; $("out").innerHTML = ""; $("msg").textContent = "";
+  $("sampleNote").hidden = !sample; $("out").innerHTML = ""; $("msg").textContent = ""; hideWall();
   setPro(st.pro); $("cardPick").selectedIndex = 0; render();
 }
 function render() {
@@ -774,12 +790,13 @@ function book() {
     note: `Free preview: the first ${Math.min(PREVIEW_N, c.messages.length)} messages. BotToBook Pro makes the full book.` };
 }
 function previewNote(b, what) {
-  if (!b.preview) return false;
+  if (!b.preview) { hideWall(); return false; }
   if (!st.sample) step("wall", "book");
+  showWall("book", `Unlock all ${b.preview.chats} chat${b.preview.chats > 1 ? "s" : ""} (${b.preview.total.toLocaleString("en")} messages) as full PDF, EPUB & HTML books — $4.99 once, no subscription.`);
   $("msg").textContent = `Here's a free preview ${what} — the first ${Math.min(PREVIEW_N, b.chats[0].messages.length)} messages of “${CORE.chapterTitle(b.chats[0], st.userName)}”. Unlock Pro ($4.99 once) for the full book: ${b.preview.chats} chat${b.preview.chats > 1 ? "s" : ""}, ${b.preview.total.toLocaleString("en")} messages.`;
   return true;
 }
-function ready(b) { if (!b.chats.length) { $("msg").textContent = "Tick at least one chat on the left, or choose “Only this chat”."; return false; } return true; }
+function ready(b) { if (!b.chats.length) { hideWall(); $("msg").textContent = "Tick at least one chat on the left, or choose “Only this chat”."; return false; } return true; }
 function drawCover(title, sub) {
   const cv = document.createElement("canvas"); cv.width = 600; cv.height = 900; const x = cv.getContext("2d");
   x.fillStyle = "#3b2350"; x.fillRect(0, 0, 600, 900);
@@ -821,7 +838,7 @@ function makeHtml() {
 function makeTxt() {
   const c = cur(); if (!c) return;
   offer(safe(CORE.chapterTitle(c, st.userName)) + ".txt", new Blob([CORE.txtOf(c, st.userName)], { type: "text/plain;charset=utf-8" }));
-  $("msg").textContent = "Text file ready.";
+  $("msg").textContent = "Text file ready."; hideWall();
 }
 
 function makeSt() {
@@ -833,8 +850,10 @@ function makeSt() {
     offer(safe(CORE.stName(x, st.userName)) + ".jsonl", new Blob([CORE.stOf(x, st.userName)], { type: "application/jsonl" }));
     if (!one && !st.sample) step("wall", "st");
     $("msg").textContent = (one ? "SillyTavern chat ready. " : `Saved this chat as a SillyTavern file (one at a time is free). Pro saves all ${all.length} selected chats in one ZIP. `) + how;
+    if (one) hideWall(); else showWall("st", `Save all ${all.length} selected chats as SillyTavern files in one ZIP — $4.99 once, no subscription.`);
     return;
   }
+  hideWall();
   const used = new Set(), files = all.map(x => { let n = safe(CORE.stName(x, st.userName)), k = n, i = 2; while (used.has(k)) k = `${n} (${i++})`; used.add(k); return { name: k + ".jsonl", data: CORE.stOf(x, st.userName) }; });
   offer("SillyTavern chats.zip", new Blob([CORE.zip(files)], { type: "application/zip" }));
   $("msg").textContent = `${files.length} SillyTavern chat files in one ZIP. Unzip it; you can select several files at once when you import. ` + how;
@@ -873,8 +892,8 @@ async function makeCard() {
   const pic = " The picture is a placeholder: BotToBook doesn't carry avatars over.";
   const v = $("cardPick").value;
   if (v === "all" && n > 1) {
-    if (!(st.pro || st.sample)) { step("wall", "cards"); $("msg").textContent = `All ${n} character cards in one ZIP is part of Pro ($4.99 once). Free: choose one character in the list above and save its card, one at a time.`; return; }
-    $("msg").textContent = "Making the cards…";
+    if (!(st.pro || st.sample)) { step("wall", "cards"); $("msg").textContent = `All ${n} character cards in one ZIP is part of Pro ($4.99 once). Free: choose one character in the list above and save its card, one at a time.`; showWall("cards", `Save all ${n} character cards in one ZIP — $4.99 once, no subscription.`); return; }
+    hideWall(); $("msg").textContent = "Making the cards…";
     const used = new Set(), files = [];
     for (const card of st.cards) {
       let nm = safe(card.data.name), k = nm, i = 2; while (used.has(k.toLowerCase())) k = `${nm} (${i++})`; used.add(k.toLowerCase());
@@ -886,6 +905,7 @@ async function makeCard() {
     $("msg").textContent = `${n} character cards in one ZIP: a .png for each character, and the same cards as .json in the json folder. Unzip it first. ` + how + pic;
     return;
   }
+  hideWall();
   const card = st.cards[+v] || st.cards[0], f = await cardFiles(card), nm = safe(card.data.name);
   offer(nm + ".json", new Blob([f.json], { type: "application/json" }));
   if (f.png) offer(nm + ".png", new Blob([f.png], { type: "image/png" }));
@@ -903,7 +923,7 @@ async function activate(key, where) {
   try {
     const r = await licence("activate", key);
     if (r.ok) { store.set({ key, id: r.id, at: Date.now() }); setPro(true); step("paid"); where.textContent = "Pro is unlocked on this browser. Thank you!"; where.classList.add("ok"); return true; }
-    where.textContent = { not_found: "That key wasn't found. Check it against the email from Dodo Payments.", inactive: "That key isn't active. If you were refunded, it has been switched off.", limit: "This key is already active on 3 browsers. Email hello@yansquared.com and we'll reset it.", wrong_product: "That key is for a different product." }[r.error] || "Couldn't check the key right now. Please try again in a minute.";
+    where.textContent = { not_found: "That key wasn't found. Check it against the email from Dodo Payments.", inactive: "That key isn't active. If you were refunded, it has been switched off.", limit: "This key can be active on up to 10 browsers and has reached that limit. Email hello@yansquared.com and we'll reset it.", wrong_product: "That key is for a different product." }[r.error] || "Couldn't check the key right now. Please try again in a minute.";
   } catch (e) { where.textContent = "Couldn't reach the license check. Are you online?"; }
   return false;
 }
@@ -943,9 +963,32 @@ if (qs.get("license_key")) {
   const key = qs.get("license_key").split(",")[0];
   history.replaceState(null, "", location.pathname);
   $("paidBanner").hidden = false; $("paidText").textContent = "Payment received — unlocking Pro…";
-  activate(key, $("paidText")).then(ok => { if (ok) $("paidText").innerHTML = `Pro is unlocked. If your chats are open in another tab, it has unlocked there too. Your key (also emailed to you): <code>${CORE.esc(key)}</code>`; });
+  // The key is shown (with a copy button) whatever the activation answer, so the buyer can always keep it.
+  $("paidKey").value = key; $("paidKeyBox").hidden = false;
+  activate(key, $("paidText")).then(ok => { if (ok) $("paidText").textContent = "Pro is unlocked. If your chats are open in another tab, it has unlocked there too. Your key is also emailed to you:"; });
 } else if (qs.get("unlock")) history.replaceState(null, "", location.pathname);
-window.addEventListener("storage", e => { if (e.key === LKEY && e.newValue) { setPro(true); $("keyMsg").textContent = "Pro is unlocked. Thank you!"; $("keyMsg").classList.add("ok"); } });
+async function copyKey() {
+  const v = $("paidKey").value; if (!v) return;
+  let done = false;
+  try { if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(v); done = true; } } catch (e) {}
+  if (!done) { try { $("paidKey").focus(); $("paidKey").select(); done = document.execCommand("copy"); } catch (e) {} }
+  const b = $("paidCopy");
+  b.textContent = done ? "Copied" : "Select the key and copy it";
+  clearTimeout(copyKey.t); copyKey.t = setTimeout(() => { b.textContent = "Copy license key"; }, 2500);
+}
+$("paidCopy").addEventListener("click", copyKey);
+$("paidKey").addEventListener("focus", e => e.target.select());
+// Checkout usually finishes in another tab: when this tab is seen again, pick up a key saved there. Only the
+// lock state changes, so the chats already opened here (and files already made) stay as they are.
+function recheck() {
+  if (st.pro || SELF_HOSTED) return;
+  const s = store.get();
+  if (s && s.key) { setPro(true); $("keyMsg").textContent = "Pro is unlocked. Thank you!"; $("keyMsg").classList.add("ok"); }
+}
+window.addEventListener("storage", e => { if (e.key === LKEY && e.newValue) recheck(); });
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") recheck(); });
+window.addEventListener("focus", recheck);
+window.addEventListener("pageshow", recheck);
 
 $("pick").addEventListener("change", e => { const f = Array.from(e.target.files); e.target.value = ""; if (f.length) openFiles(f); });
 $("drop").addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); $("pick").click(); } });
@@ -969,7 +1012,10 @@ $("swap").addEventListener("click", () => { const c = cur(); if (c) { c.swapped 
 ["oTime", "oDays"].forEach(id => $(id).addEventListener("change", renderPage));
 $("mkPdf").addEventListener("click", makePdf); $("mkEpub").addEventListener("click", makeEpub); $("mkHtml").addEventListener("click", makeHtml); $("mkTxt").addEventListener("click", makeTxt); $("mkSt").addEventListener("click", makeSt);
 $("mkCard").addEventListener("click", () => makeCard().catch(e => { $("msg").textContent = "Couldn't make the character card: " + (e && e.message || e); }));
-$("buy").addEventListener("click", () => step("buy"));
+$("buy").addEventListener("click", () => step("buy", "pro-box"));
+if (BUY_URL) $("wallBuy").href = BUY_URL; else { $("wallBuy").removeAttribute("href"); $("wallBuy").hidden = true; }
+$("wallBuy").addEventListener("click", () => step("buy", "wall-" + (st.wallKind || "book")));
+$("wallKey").addEventListener("click", () => { const k = $("key"); k.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" }); k.focus({ preventScroll: true }); });
 $("keyGo").addEventListener("click", () => activate($("key").value, $("keyMsg")));
 $("key").addEventListener("keydown", e => { if (e.key === "Enter") $("keyGo").click(); });
 

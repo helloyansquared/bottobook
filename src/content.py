@@ -2,7 +2,7 @@
 # from the same strings, so they can't drift), the export facts table, and the guide pages.
 # Plain text in Q&A answers (no HTML) so the JSON-LD and the page say exactly the same thing.
 
-LAST_UPDATED = "2026-12-06"      # llms.txt "Last updated"; each page shows its own content date (build.py)
+LAST_UPDATED = "2026-12-13"      # llms.txt "Last updated"; each page shows its own content date (build.py)
 PUBLISHED = "2026-11-25"
 EMAIL = "hello@yansquared.com"
 GITHUB = "https://github.com/helloyansquared/bottobook"
@@ -48,7 +48,7 @@ QA = {
  "export_chars": ("Can I export my Character.AI characters?",
   "Only the characters you created yourself, because those are the only ones in Character.AI's official data export, in character.json. BotToBook turns each of them into a SillyTavern character card (Character Card V2), saved as a .png and a .json, with the character's name, greeting, description and definition. In SillyTavern, choose Import Character and pick the file. One character at a time is free; Pro saves all of them in one ZIP. Characters made by other people are not in the export, so BotToBook can't make cards for them."),
  "free": ("Is BotToBook free?",
-  "Opening your Character.AI export, reading every chat, setting names, saving any chat as a text file or a SillyTavern chat file, and saving a character you created as a SillyTavern character card are free, and you can preview a short book from your own chats. Full PDF, EPUB and HTML books cost $4.99 once, with no subscription, on up to three devices. A sample export is loaded so you can try every button first."),
+  "Opening your Character.AI export, reading every chat, setting names, saving any chat as a text file or a SillyTavern chat file, and saving a character you created as a SillyTavern character card are free, and you can preview a short book from your own chats. Full PDF, EPUB and HTML books cost $4.99 once, with no subscription, on up to 10 browsers. A sample export is loaded so you can try every button first."),
  "shutdown": ("Is Character.AI shutting down?",
   "Not yet. Character.AI filed for Chapter 11 on October 12, 2026 and is being sold under court supervision, and the app still works. At the December 1 auction, Smirks and Pangs Acquisition LLC won the app, user accounts and chats with $24.7 million plus non-cash consideration, up from its $10 million opening bid; Immersive Holdings LLC is the back-up bidder at $22.5 million. Character.AI says the buyer intends to keep the app running. The judge decides whether to approve the sale at a hearing now set for December 14–15, 2026, moved there at the court’s direction (Docket No. 322, December 4), with a status conference on December 10. Request your export now either way."),
  "who_buying": ("Who is buying Character.AI?",
@@ -64,7 +64,7 @@ QA = {
  "files": ("What files does BotToBook open?",
   "The official Character.AI export (the ZIP, or message.json, character.json and user.json from inside it), CAI Tools exports (JSON and Tavern JSONL), SillyTavern .jsonl chats, and most JSON files that hold a list of messages. When a file does record who spoke, BotToBook uses that instead of guessing. It saves chats as PDF, EPUB, HTML, text or SillyTavern chat files, and characters you created as SillyTavern character cards."),
  "pro": ("What do I get with BotToBook Pro?",
-  "One payment of $4.99 unlocks full PDF, EPUB and HTML books for every chat you open, saves all your selected chats as SillyTavern files in one ZIP, and saves all the characters you created as SillyTavern character cards in one ZIP, as many times as you like, on up to three devices, with no subscription. Your license key appears when you return from checkout and is emailed to you, so you can enter it again any time. Questions or refunds: hello@yansquared.com."),
+  "One payment of $4.99 unlocks full PDF, EPUB and HTML books for every chat you open, saves all your selected chats as SillyTavern files in one ZIP, and saves all the characters you created as SillyTavern character cards in one ZIP, as many times as you like, on up to 10 browsers, with no subscription. Your license key appears when you return from checkout and is emailed to you, so you can enter it again any time. Questions or refunds: hello@yansquared.com."),
  "pw_capitals": ("Why doesn't my email work as the Character AI ZIP password?",
   "It is almost always capital letters: phones often capitalize the first letter, so type the address in lowercase. Also check for a trailing space, and make sure it is the email your Character.AI account uses, which can differ from the one you check most. BotToBook trims spaces and retries in lowercase for you."),
  "pw_unzip": ("Why won't my computer open the Character AI ZIP even with the right password?",
