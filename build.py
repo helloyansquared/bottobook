@@ -197,6 +197,7 @@ priv = f"""<p class="answer">BotToBook opens your Character.AI export and makes 
 # ── robots, sitemap, llms.txt ─────────────────────────────────────────────────
 (pub / 'robots.txt').write_text(f"""User-agent: *
 Allow: /
+Disallow: /api/
 
 User-agent: GPTBot
 User-agent: OAI-SearchBot
