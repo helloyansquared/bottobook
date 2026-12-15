@@ -40,7 +40,9 @@ async function sha256hex(s) {
 // so a key for another Dodo product cannot be used here later.
 //   lic_inst (inst, product): activation instance id -> product
 //   lic_key  (k, product):    SHA-256 hex of the licence key -> product (the key itself is never stored)
-// No record (activations before these tables, no DB binding) still validates, which keeps existing buyers working.
+// Validation only passes what is recorded for BotToBook. Without a working database the product can't be checked and
+// the answer is "failed" (the page keeps a saved unlock). A valid key with no record (activated before these tables)
+// is "unknown_key": refused here, and the page activates it again once, which records it or proves it is foreign.
 const ready = new WeakSet(); // databases whose tables were already created in this isolate
 async function db(env) {
   if (!env || !env.DB) return null;
@@ -60,15 +62,16 @@ async function remember(env, table, value, product) {
     await d.prepare(sql).bind(value, product).run();
   } catch (e) { console.log("lic db error", String(e)); }
 }
+// {product: "" when there is no record, error: true when the database could not be asked}.
 async function productOf(env, table, value) {
-  if (!value) return "";
+  if (!value) return { product: "", error: false };
   try {
-    const d = await db(env); if (!d) return "";
+    const d = await db(env); if (!d) return { product: "", error: false };
     const sql = table === "lic_inst" ? "SELECT product FROM lic_inst WHERE inst = ?1"
                                      : "SELECT product FROM lic_key WHERE k = ?1";
     const row = await d.prepare(sql).bind(value).first();
-    return row && row.product ? row.product : "";
-  } catch (e) { console.log("lic db error", String(e)); return ""; }
+    return { product: row && row.product ? String(row.product) : "", error: false };
+  } catch (e) { console.log("lic db error", String(e)); return { product: "", error: true }; }
 }
 
 const dodo = (action, body) => fetch(DODO + action, {
@@ -98,8 +101,9 @@ export async function onRequestPost({ request, env }) {
 
   if (action === "activate") {
     // A key already seen for another product is refused before it uses up an activation slot at Dodo.
+    // A database error doesn't stop an activation: Dodo's answer names the product.
     const known = await productOf(env, "lic_key", k);
-    if (known && known !== PRODUCT_ID) return json({ ok: false, error: "wrong_product" }, 403);
+    if (known.product && known.product !== PRODUCT_ID) return json({ ok: false, error: "wrong_product" }, 403);
     let r, data = {};
     try {
       r = await dodo("activate", { license_key: key, name: String(input.name || "browser").slice(0, 60) });
@@ -130,14 +134,14 @@ export async function onRequestPost({ request, env }) {
   if (r.status === 404) return json({ ok: false, error: "not_found" }, 404);
   if (!r.ok) return json({ ok: false, error: "failed" }, 502);
   if (data.valid !== true) return json({ ok: false });
-  if (instance) {
-    const bound = await productOf(env, "lic_inst", instance);
-    if (bound && bound !== PRODUCT_ID) return json({ ok: false, error: "wrong_product" }, 403);
-    if (bound === PRODUCT_ID) return json({ ok: true });
-  }
+  // Dodo's "valid" covers every product of the account: only a record for this product passes.
+  if (!env || !env.DB) return json({ ok: false, error: "failed" }, 502);
+  const inst = await productOf(env, "lic_inst", instance);
   const kb = await productOf(env, "lic_key", k);
-  if (kb && kb !== PRODUCT_ID) return json({ ok: false, error: "wrong_product" }, 403);
-  return json({ ok: true });
+  if (inst.error || kb.error) return json({ ok: false, error: "failed" }, 502);
+  const product = inst.product || kb.product;
+  if (!product) return json({ ok: false, error: "unknown_key" }, 403);
+  return product === PRODUCT_ID ? json({ ok: true }) : json({ ok: false, error: "wrong_product" }, 403);
 }
 
 export async function onRequest() {
